@@ -3,8 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
 import PhotoSwipe from "photoswipe";
 import type { Testimonial } from "./Testimonials";
+import "swiper/css";
+import "swiper/css/pagination";
 
 function loadImageDimensions(
   src: string,
@@ -58,6 +62,51 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
+function PhotoButton({
+  src,
+  index,
+  name,
+  hasOnePhoto,
+  onOpen,
+}: {
+  src: string;
+  index: number;
+  name: string;
+  hasOnePhoto: boolean;
+  onOpen: (index: number) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onOpen(index);
+      }}
+      className="group relative h-full w-full overflow-hidden rounded-xl bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      aria-label={`Åpne bilde ${index + 1} fra anmeldelse av ${name}`}
+    >
+      <Image
+        src={src}
+        alt={
+          index === 0 ? `Bilde fra anmeldelse av ${name}` : ""
+        }
+        fill
+        sizes={
+          hasOnePhoto
+            ? "(min-width: 1024px) 56rem, 100vw"
+            : "(min-width: 1024px) 28rem, 100vw"
+        }
+        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+      />
+      <span className="pointer-events-none absolute inset-0 flex items-end justify-center bg-linear-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="mb-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white md:text-sm">
+          Se full størrelse
+        </span>
+      </span>
+    </button>
+  );
+}
+
 export default function TestimonialSlide({
   testimonial,
   index,
@@ -66,10 +115,10 @@ export default function TestimonialSlide({
   index: number;
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const photos = (testimonial.photos?.filter(Boolean) ?? []).slice(0, 2);
+  const photos = testimonial.photos?.filter(Boolean) ?? [];
   const photosKey = photos.join("|");
   const hasOnePhoto = photos.length === 1;
-  const hasTwoPhotos = photos.length === 2;
+  const hasMultiplePhotos = photos.length > 1;
   const [dimensions, setDimensions] = useState<
     Record<string, { width: number; height: number }>
   >({});
@@ -202,48 +251,57 @@ export default function TestimonialSlide({
           &quot;{testimonial.content}&quot;
         </p>
 
-        {/* Photos fill leftover card height */}
+        {/* Photos: mobile carousel (1 at a time); desktop grid */}
         {photos.length > 0 ? (
-          <div
-            className={[
-              "flex-1 min-h-[160px] sm:min-h-[180px] md:min-h-[200px]",
-              hasTwoPhotos ? "grid grid-cols-2 gap-2 md:gap-3" : "flex",
-            ].join(" ")}
-          >
-            {photos.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openLightbox(i);
-                }}
-                className="group relative h-full w-full overflow-hidden rounded-xl bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                aria-label={`Åpne bilde ${i + 1} fra anmeldelse av ${testimonial.name}`}
-              >
-                <Image
+          <>
+            {hasMultiplePhotos ? (
+              <div className="testimonial-photos-mobile sm:hidden flex-1 min-h-[200px]">
+                <Swiper
+                  modules={[Pagination]}
+                  pagination={{ clickable: true }}
+                  nested
+                  resistanceRatio={0.65}
+                  slidesPerView={1}
+                  spaceBetween={10}
+                  className="testimonial-photos-swiper h-full w-full"
+                >
+                  {photos.map((src, i) => (
+                    <SwiperSlide key={src} className="!h-full">
+                      <div className="relative h-full w-full min-h-[200px]">
+                        <PhotoButton
+                          src={src}
+                          index={i}
+                          name={testimonial.name}
+                          hasOnePhoto={false}
+                          onOpen={openLightbox}
+                        />
+                      </div>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              </div>
+            ) : null}
+
+            <div
+              className={[
+                "flex-1 min-h-[160px] sm:min-h-[180px] md:min-h-[200px]",
+                hasMultiplePhotos
+                  ? "hidden sm:grid sm:grid-cols-2 sm:gap-2 md:gap-3"
+                  : "flex",
+              ].join(" ")}
+            >
+              {photos.map((src, i) => (
+                <PhotoButton
+                  key={src}
                   src={src}
-                  alt={
-                    i === 0
-                      ? `Bilde fra anmeldelse av ${testimonial.name}`
-                      : ""
-                  }
-                  fill
-                  sizes={
-                    hasOnePhoto
-                      ? "(min-width: 1024px) 56rem, 100vw"
-                      : "(min-width: 1024px) 28rem, 50vw"
-                  }
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  index={i}
+                  name={testimonial.name}
+                  hasOnePhoto={hasOnePhoto}
+                  onOpen={openLightbox}
                 />
-                <span className="pointer-events-none absolute inset-0 flex items-end justify-center bg-linear-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <span className="mb-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white md:text-sm">
-                    Se full størrelse
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
+              ))}
+            </div>
+          </>
         ) : null}
       </div>
     </motion.article>

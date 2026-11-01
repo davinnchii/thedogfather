@@ -17,7 +17,7 @@ export interface Testimonial {
   rating: number;
   /** Author avatar */
   image?: string;
-  /** Photos from the review (first two shown) */
+  /** Photos from the review (carousel on mobile, grid on desktop) */
   photos?: string[];
 }
 

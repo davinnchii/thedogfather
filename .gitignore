@@ -24,6 +24,10 @@
 .DS_Store
 *.pem
 
+# local poster asset (not for commit)
+/public/plakat-card.jpg
+/public/plakat*.jpg
+
 # debug
 npm-debug.log*
 yarn-debug.log*
