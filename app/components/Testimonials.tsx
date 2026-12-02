@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import type { Swiper as SwiperType } from "swiper";
@@ -39,7 +39,6 @@ export default function Testimonials({
   const sliderShellRef = useRef<HTMLDivElement | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [fixedHeight, setFixedHeight] = useState<number | null>(null);
 
   useEffect(() => {
     const mql = window.matchMedia("(max-width: 640px)");
@@ -49,63 +48,24 @@ export default function Testimonials({
     return () => mql.removeEventListener("change", onChange);
   }, []);
 
-  // Lock swiper height to the tallest card so slides don't jump
+  // Mobile cards have varying heights, so autoplay would shift the page
+  // while someone reads. isMobile is set after mount, so stop/start the
+  // already-running autoplay rather than relying on the initial prop.
   useEffect(() => {
-    const measure = () => {
-      const root = sliderShellRef.current;
-      if (!root) return;
+    const autoplay = swiperRef.current?.autoplay;
+    if (!autoplay) return;
+    if (isMobile) autoplay.stop();
+    else autoplay.start();
+  }, [isMobile]);
 
-      const swiperEl = root.querySelector<HTMLElement>(".testimonials-swiper-single");
-      const cards = Array.from(
-        root.querySelectorAll<HTMLElement>(".testimonial-card"),
-      );
-      const slides = Array.from(
-        root.querySelectorAll<HTMLElement>(".swiper-slide"),
-      );
-      if (cards.length === 0) return;
-
-      // Temporarily unlock heights to measure natural content size
-      const prevSwiperHeight = swiperEl?.style.height ?? "";
-      if (swiperEl) swiperEl.style.height = "auto";
-      slides.forEach((el) => {
-        el.style.height = "auto";
-      });
-      cards.forEach((el) => {
-        el.style.height = "auto";
-      });
-
-      const maxHeight = cards.reduce(
-        (max, el) => Math.max(max, el.getBoundingClientRect().height),
-        0,
-      );
-
-      if (swiperEl) swiperEl.style.height = prevSwiperHeight;
-      slides.forEach((el) => {
-        el.style.height = "";
-      });
-      cards.forEach((el) => {
-        el.style.height = "";
-      });
-
-      if (maxHeight > 0) {
-        const mobile = window.matchMedia("(max-width: 640px)").matches;
-        const capped = mobile
-          ? Math.min(maxHeight, Math.round(window.innerHeight * 0.75))
-          : maxHeight;
-        setFixedHeight(Math.ceil(capped));
-      }
-    };
-
-    // Measure after layout, then again after images settle
-    const t1 = window.setTimeout(measure, 100);
-    const t2 = window.setTimeout(measure, 600);
-    window.addEventListener("resize", measure);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-      window.removeEventListener("resize", measure);
-    };
-  }, [testimonials, isMobile]);
+  // Expanding a review changes its height; also stop autoplay so the
+  // slide doesn't move away while someone reads the full text.
+  const handleToggleExpand = useCallback(() => {
+    const swiper = swiperRef.current;
+    if (!swiper) return;
+    swiper.autoplay?.stop();
+    requestAnimationFrame(() => swiper.updateAutoHeight(250));
+  }, []);
 
   const isAtStart = activeIndex === 0;
   const isAtEnd = activeIndex === testimonials.length - 1;
@@ -162,7 +122,7 @@ export default function Testimonials({
             <Swiper
               modules={[Pagination, Autoplay]}
               direction="horizontal"
-              autoHeight={false}
+              autoHeight
               slidesPerView={1}
               spaceBetween={16}
               grabCursor
@@ -183,11 +143,14 @@ export default function Testimonials({
                   ? "testimonials-swiper-compact testimonials-swiper-mobile testimonials-swiper-single"
                   : "testimonials-swiper-compact testimonials-swiper-single"
               }
-              style={fixedHeight ? { height: `${fixedHeight}px` } : undefined}
             >
               {testimonials.map((testimonial, index) => (
-                <SwiperSlide key={testimonial.id} style={{ height: "100%" }}>
-                  <TestimonialSlide testimonial={testimonial} index={index} />
+                <SwiperSlide key={testimonial.id}>
+                  <TestimonialSlide
+                    testimonial={testimonial}
+                    index={index}
+                    onToggleExpand={handleToggleExpand}
+                  />
                 </SwiperSlide>
               ))}
             </Swiper>

@@ -110,11 +110,33 @@ function PhotoButton({
 export default function TestimonialSlide({
   testimonial,
   index,
+  onToggleExpand,
 }: {
   testimonial: Testimonial;
   index: number;
+  /** Called after the quote is expanded/collapsed so the slider can resize */
+  onToggleExpand?: () => void;
 }) {
   const shouldReduceMotion = useReducedMotion();
+  const [expanded, setExpanded] = useState(false);
+  const [isClamped, setIsClamped] = useState(false);
+  const quoteRef = useRef<HTMLParagraphElement>(null);
+
+  // Show the toggle only when the clamped text actually overflows
+  useEffect(() => {
+    const el = quoteRef.current;
+    if (!el || expanded) return;
+    const check = () => setIsClamped(el.scrollHeight > el.clientHeight + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [expanded, testimonial.content]);
+
+  const toggleExpanded = () => {
+    setExpanded((v) => !v);
+    onToggleExpand?.();
+  };
   const photos = testimonial.photos?.filter(Boolean) ?? [];
   const photosKey = photos.join("|");
   const hasOnePhoto = photos.length === 1;
@@ -210,7 +232,7 @@ export default function TestimonialSlide({
       }}
       className="testimonial-card bg-surface rounded-2xl md:rounded-3xl shadow-md border border-neutral-200/70 overflow-hidden flex flex-col w-full h-full"
     >
-      <div className="flex flex-col gap-4 md:gap-5 p-5 sm:p-6 md:p-8 lg:p-10 h-full min-h-0">
+      <div className="flex flex-col gap-4 md:gap-5 p-5 sm:p-6 md:p-8 lg:p-10">
         {/* Avatar | Name */}
         <div className="flex items-center gap-3 md:gap-4 min-w-0 shrink-0">
           {testimonial.image ? (
@@ -246,16 +268,48 @@ export default function TestimonialSlide({
           ) : null}
         </div>
 
-        {/* Full quote — natural height, never truncated */}
-        <p className="text-on-surface-secondary leading-relaxed text-base sm:text-lg md:text-xl shrink-0">
-          &quot;{testimonial.content}&quot;
-        </p>
+        {/* Quote — clamped so photos always have room; "Les mer" expands.
+            From sm up (where autoplay runs) the clamped block reserves the full
+            line count + toggle row, so every card has the same height. */}
+        <div className="shrink-0">
+          <p
+            ref={quoteRef}
+            id={`testimonial-quote-${testimonial.id}`}
+            className={[
+              "text-on-surface-secondary leading-relaxed text-base sm:text-lg md:text-xl",
+              expanded
+                ? ""
+                : "line-clamp-5 md:line-clamp-4 sm:min-h-[5lh] md:min-h-[4lh]",
+            ].join(" ")}
+          >
+            &quot;{testimonial.content}&quot;
+          </p>
+          {(isClamped || expanded) && (
+            <button
+              type="button"
+              onClick={toggleExpanded}
+              aria-expanded={expanded}
+              aria-controls={`testimonial-quote-${testimonial.id}`}
+              className="mt-2 text-sm md:text-base font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+            >
+              {expanded ? "Vis mindre" : "Les mer"}
+            </button>
+          )}
+          {!isClamped && !expanded && (
+            <span
+              aria-hidden
+              className="invisible hidden sm:inline-block mt-2 text-sm md:text-base font-semibold"
+            >
+              Les mer
+            </span>
+          )}
+        </div>
 
         {/* Photos: mobile carousel (1 at a time); desktop grid */}
         {photos.length > 0 ? (
           <>
             {hasMultiplePhotos ? (
-              <div className="testimonial-photos-mobile sm:hidden flex-1 min-h-[200px]">
+              <div className="testimonial-photos-mobile sm:hidden aspect-4/3">
                 <Swiper
                   modules={[Pagination]}
                   pagination={{ clickable: true }}
@@ -267,7 +321,7 @@ export default function TestimonialSlide({
                 >
                   {photos.map((src, i) => (
                     <SwiperSlide key={src} className="!h-full">
-                      <div className="relative h-full w-full min-h-[200px]">
+                      <div className="relative h-full w-full">
                         <PhotoButton
                           src={src}
                           index={i}
@@ -284,10 +338,9 @@ export default function TestimonialSlide({
 
             <div
               className={[
-                "flex-1 min-h-[160px] sm:min-h-[180px] md:min-h-[200px]",
                 hasMultiplePhotos
-                  ? "hidden sm:grid sm:grid-cols-2 sm:gap-2 md:gap-3"
-                  : "flex",
+                  ? "hidden sm:grid sm:grid-cols-2 sm:gap-2 md:gap-3 sm:aspect-[8/3]"
+                  : "flex aspect-4/3 sm:aspect-video",
               ].join(" ")}
             >
               {photos.map((src, i) => (
