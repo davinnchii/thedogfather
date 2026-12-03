@@ -27,12 +27,6 @@ export default function HeroQuickNav() {
         <a href="#services" className={DESKTOP_LINK}>
           Tjenester & priser
         </a>
-        <a href="/valpekurs" className={DESKTOP_LINK}>
-          Valpekurs
-        </a>
-        <a href="/grunnkurs" className={DESKTOP_LINK}>
-          Grunnkurs – Unghund
-        </a>
         <a href="#testimonials" className={DESKTOP_LINK}>
           Se anmeldelser
         </a>
@@ -60,12 +54,6 @@ export default function HeroQuickNav() {
         </a>
         <a href="#services" className={MOBILE_LINK}>
           Tjenester & priser
-        </a>
-        <a href="/valpekurs" className={MOBILE_LINK}>
-          Valpekurs
-        </a>
-        <a href="/grunnkurs" className={MOBILE_LINK}>
-          Grunnkurs
         </a>
         <a href="#testimonials" className={MOBILE_LINK}>
           Se anmeldelser

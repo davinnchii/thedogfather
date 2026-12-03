@@ -2,6 +2,12 @@
 
 import { forwardRef } from "react";
 
+const COURSE_LINKS = [
+  { label: "Valpekurs", href: "/valpekurs" },
+  { label: "Grunnkurs", href: "/grunnkurs" },
+  { label: "Videregående kurs", href: "/videregaende-kurs" },
+] as const;
+
 type HeroIntroProps = {
   ctaText: string;
   /** Visually hidden; bra for SEO og skjermlesere */
@@ -44,6 +50,21 @@ const HeroIntro = forwardRef<HTMLHeadingElement, HeroIntroProps>(
               {ctaText}
             </a>
           </div>
+
+          <nav
+            aria-label="Kurs"
+            className="mt-6 flex flex-wrap items-center justify-center gap-2 md:gap-3"
+          >
+            {COURSE_LINKS.map((course) => (
+              <a
+                key={course.href}
+                href={course.href}
+                className="px-3.5 py-1.5 md:px-5 md:py-2 rounded-full bg-surface-dark/80 border border-primary-700/60 text-xs md:text-sm font-semibold text-on-inverse tracking-wide shadow-lg backdrop-blur-sm hover:bg-surface-dark hover:border-primary-600/70 transition-all"
+              >
+                {course.label}
+              </a>
+            ))}
+          </nav>
         </div>
       </>
     );

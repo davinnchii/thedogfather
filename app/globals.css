@@ -523,24 +523,21 @@ a,
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
 }
 
-/* Single large review card — fixed height set in JS to avoid jump;
-   stretch so photo flex-1 can fill leftover space */
+/* Single large review card — Swiper autoHeight sizes the slider to the
+   active card (text is clamped, photos have fixed frames) */
 .testimonials-swiper-single .swiper-wrapper {
-  align-items: stretch;
-  height: 100%;
+  align-items: flex-start;
 }
 
 .testimonials-swiper-single .swiper-slide {
-  height: 100% !important;
+  height: auto;
   display: flex;
   flex-direction: column;
 }
 
 .testimonials-swiper-single .swiper-slide .testimonial-card {
-  min-height: 0;
   width: 100%;
-  height: 100%;
-  flex: 1 1 auto;
+  height: auto;
 }
 
 .testimonials-swiper-single .swiper-pagination {
@@ -598,9 +595,40 @@ a,
     margin-top: 8px;
   }
 
-  .testimonials-swiper-mobile .swiper-slide .testimonial-card {
-    height: 100%;
-  }
+}
+
+/* Review photos: one image at a time on mobile */
+.testimonial-photos-mobile {
+  position: relative;
+  width: 100%;
+}
+
+.testimonial-photos-swiper {
+  height: 100%;
+  width: 100%;
+  padding-bottom: 1.5rem;
+}
+
+.testimonial-photos-swiper .swiper-wrapper {
+  height: 100%;
+}
+
+.testimonial-photos-swiper .swiper-slide {
+  height: 100%;
+}
+
+.testimonial-photos-swiper .swiper-pagination {
+  bottom: 0;
+}
+
+.testimonial-photos-swiper .swiper-pagination-bullet {
+  background: var(--neutral-400);
+  opacity: 1;
+}
+
+.testimonial-photos-swiper .swiper-pagination-bullet-active {
+  background: var(--primary);
+  transform: scale(1.2);
 }
 
 .testimonials-swiper-compact .swiper-pagination-bullet,
@@ -863,6 +891,51 @@ a,
     filter: none;
     opacity: 1;
     image-orientation: none;
+  }
+}
+
+/* Poster popup */
+.poster-overlay {
+  z-index: 120;
+}
+
+.poster-image {
+  max-height: 88vh;
+  max-width: min(92vw, 36rem);
+  clip-path: inset(2px);
+}
+
+@keyframes posterFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes posterFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes posterRiseIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes posterRiseOut {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.985); }
+}
+
+.poster-backdrop-in { animation: posterFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.poster-backdrop-out { animation: posterFadeOut 0.42s ease both; }
+.poster-sheet-in { animation: posterRiseIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.poster-sheet-out { animation: posterRiseOut 0.42s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-backdrop-in,
+  .poster-backdrop-out,
+  .poster-sheet-in,
+  .poster-sheet-out {
+    animation: none;
   }
 }
 

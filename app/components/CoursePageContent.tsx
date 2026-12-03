@@ -155,7 +155,7 @@ export default function CoursePageContent({ course }: CoursePageContentProps) {
                     <dt className="sm:w-44 shrink-0 font-semibold text-on-surface">
                       {row.label}
                     </dt>
-                    <dd className="text-base md:text-lg font-medium text-on-surface-secondary leading-relaxed">
+                    <dd className="text-base md:text-lg font-medium text-on-surface-secondary leading-relaxed whitespace-pre-line">
                       {row.value}
                     </dd>
                   </div>

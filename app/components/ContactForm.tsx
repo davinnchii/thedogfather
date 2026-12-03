@@ -62,6 +62,7 @@ const SERVICE_TYPES = [
   { id: "hundetrening", label: "Privat hundetrening" },
   { id: "valpekurs", label: "Valpekurs" },
   { id: "grunnkurs", label: "Grunnkurs" },
+  { id: "videregaende-kurs", label: "Videregående kurs – unghund/voksen" },
 ] as const;
 
 function formatServiceTypes(ids: string[]): string {

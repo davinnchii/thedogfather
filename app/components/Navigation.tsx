@@ -9,7 +9,7 @@ interface NavLink {
   label: string;
   href: string;
   openInNewTab?: boolean;
-  /** Shorter label on medium desktop when space is tight */
+  /** Shorter label below 1800px, where full labels would run under the logo */
   compactLabel?: string;
   /** Shorter label in the mobile menu when space is limited */
   mobileLabel?: string;
@@ -21,9 +21,19 @@ interface NavigationProps {
 }
 
 const NAV_LINKS: NavLink[] = [
-  { label: "Pris & tjenester", href: "/#services" },
+  { label: "Pris & tjenester", compactLabel: "Priser", href: "/#services" },
   { label: "Valpekurs", href: "/valpekurs" },
-  { label: "Grunnkurs – Unghund", href: "/grunnkurs", mobileLabel: "Grunnkurs" },
+  {
+    label: "Grunnkurs – Unghund",
+    compactLabel: "Grunnkurs",
+    href: "/grunnkurs",
+    mobileLabel: "Grunnkurs",
+  },
+  {
+    label: "Videregående kurs",
+    compactLabel: "Videregående",
+    href: "/videregaende-kurs",
+  },
   { label: "Vilkår", href: "/vilkar" },
   { label: "Om meg", href: "/#qualifications" },
   {
@@ -199,8 +209,8 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
 
                   const linkLabel = link.compactLabel ? (
                     <>
-                      <span className="xl:hidden">{link.compactLabel}</span>
-                      <span className="hidden xl:inline">{link.label}</span>
+                      <span className="min-[1800px]:hidden">{link.compactLabel}</span>
+                      <span className="hidden min-[1800px]:inline">{link.label}</span>
                     </>
                   ) : (
                     link.label

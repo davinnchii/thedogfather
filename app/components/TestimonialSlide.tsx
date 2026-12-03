@@ -3,8 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination } from "swiper/modules";
 import PhotoSwipe from "photoswipe";
 import type { Testimonial } from "./Testimonials";
+import "swiper/css";
+import "swiper/css/pagination";
 
 function loadImageDimensions(
   src: string,
@@ -58,18 +62,85 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
+function PhotoButton({
+  src,
+  index,
+  name,
+  hasOnePhoto,
+  onOpen,
+}: {
+  src: string;
+  index: number;
+  name: string;
+  hasOnePhoto: boolean;
+  onOpen: (index: number) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation();
+        onOpen(index);
+      }}
+      className="group relative h-full w-full overflow-hidden rounded-xl bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      aria-label={`Åpne bilde ${index + 1} fra anmeldelse av ${name}`}
+    >
+      <Image
+        src={src}
+        alt={
+          index === 0 ? `Bilde fra anmeldelse av ${name}` : ""
+        }
+        fill
+        sizes={
+          hasOnePhoto
+            ? "(min-width: 1024px) 56rem, 100vw"
+            : "(min-width: 1024px) 28rem, 100vw"
+        }
+        className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+      />
+      <span className="pointer-events-none absolute inset-0 flex items-end justify-center bg-linear-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="mb-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white md:text-sm">
+          Se full størrelse
+        </span>
+      </span>
+    </button>
+  );
+}
+
 export default function TestimonialSlide({
   testimonial,
   index,
+  onToggleExpand,
 }: {
   testimonial: Testimonial;
   index: number;
+  /** Called after the quote is expanded/collapsed so the slider can resize */
+  onToggleExpand?: () => void;
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const photos = (testimonial.photos?.filter(Boolean) ?? []).slice(0, 2);
+  const [expanded, setExpanded] = useState(false);
+  const [isClamped, setIsClamped] = useState(false);
+  const quoteRef = useRef<HTMLParagraphElement>(null);
+
+  // Show the toggle only when the clamped text actually overflows
+  useEffect(() => {
+    const el = quoteRef.current;
+    if (!el || expanded) return;
+    const check = () => setIsClamped(el.scrollHeight > el.clientHeight + 1);
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [expanded, testimonial.content]);
+
+  const toggleExpanded = () => {
+    setExpanded((v) => !v);
+    onToggleExpand?.();
+  };
+  const photos = testimonial.photos?.filter(Boolean) ?? [];
   const photosKey = photos.join("|");
   const hasOnePhoto = photos.length === 1;
-  const hasTwoPhotos = photos.length === 2;
+  const hasMultiplePhotos = photos.length > 1;
   const [dimensions, setDimensions] = useState<
     Record<string, { width: number; height: number }>
   >({});
@@ -161,7 +232,7 @@ export default function TestimonialSlide({
       }}
       className="testimonial-card bg-surface rounded-2xl md:rounded-3xl shadow-md border border-neutral-200/70 overflow-hidden flex flex-col w-full h-full"
     >
-      <div className="flex flex-col gap-4 md:gap-5 p-5 sm:p-6 md:p-8 lg:p-10 h-full min-h-0">
+      <div className="flex flex-col gap-4 md:gap-5 p-5 sm:p-6 md:p-8 lg:p-10">
         {/* Avatar | Name */}
         <div className="flex items-center gap-3 md:gap-4 min-w-0 shrink-0">
           {testimonial.image ? (
@@ -197,53 +268,93 @@ export default function TestimonialSlide({
           ) : null}
         </div>
 
-        {/* Full quote — natural height, never truncated */}
-        <p className="text-on-surface-secondary leading-relaxed text-base sm:text-lg md:text-xl shrink-0">
-          &quot;{testimonial.content}&quot;
-        </p>
-
-        {/* Photos fill leftover card height */}
-        {photos.length > 0 ? (
-          <div
+        {/* Quote — clamped so photos always have room; "Les mer" expands.
+            From sm up (where autoplay runs) the clamped block reserves the full
+            line count + toggle row, so every card has the same height. */}
+        <div className="shrink-0">
+          <p
+            ref={quoteRef}
+            id={`testimonial-quote-${testimonial.id}`}
             className={[
-              "flex-1 min-h-[160px] sm:min-h-[180px] md:min-h-[200px]",
-              hasTwoPhotos ? "grid grid-cols-2 gap-2 md:gap-3" : "flex",
+              "text-on-surface-secondary leading-relaxed text-base sm:text-lg md:text-xl",
+              expanded
+                ? ""
+                : "line-clamp-5 md:line-clamp-4 sm:min-h-[5lh] md:min-h-[4lh]",
             ].join(" ")}
           >
-            {photos.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openLightbox(i);
-                }}
-                className="group relative h-full w-full overflow-hidden rounded-xl bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                aria-label={`Åpne bilde ${i + 1} fra anmeldelse av ${testimonial.name}`}
-              >
-                <Image
+            &quot;{testimonial.content}&quot;
+          </p>
+          {(isClamped || expanded) && (
+            <button
+              type="button"
+              onClick={toggleExpanded}
+              aria-expanded={expanded}
+              aria-controls={`testimonial-quote-${testimonial.id}`}
+              className="mt-2 text-sm md:text-base font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+            >
+              {expanded ? "Vis mindre" : "Les mer"}
+            </button>
+          )}
+          {!isClamped && !expanded && (
+            <span
+              aria-hidden
+              className="invisible hidden sm:inline-block mt-2 text-sm md:text-base font-semibold"
+            >
+              Les mer
+            </span>
+          )}
+        </div>
+
+        {/* Photos: mobile carousel (1 at a time); desktop grid */}
+        {photos.length > 0 ? (
+          <>
+            {hasMultiplePhotos ? (
+              <div className="testimonial-photos-mobile sm:hidden aspect-4/3">
+                <Swiper
+                  modules={[Pagination]}
+                  pagination={{ clickable: true }}
+                  nested
+                  resistanceRatio={0.65}
+                  slidesPerView={1}
+                  spaceBetween={10}
+                  className="testimonial-photos-swiper h-full w-full"
+                >
+                  {photos.map((src, i) => (
+                    <SwiperSlide key={src} className="!h-full">
+                      <div className="relative h-full w-full">
+                        <PhotoButton
+                          src={src}
+                          index={i}
+                          name={testimonial.name}
+                          hasOnePhoto={false}
+                          onOpen={openLightbox}
+                        />
+                      </div>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              </div>
+            ) : null}
+
+            <div
+              className={[
+                hasMultiplePhotos
+                  ? "hidden sm:grid sm:grid-cols-2 sm:gap-2 md:gap-3 sm:aspect-[8/3]"
+                  : "flex aspect-4/3 sm:aspect-video",
+              ].join(" ")}
+            >
+              {photos.map((src, i) => (
+                <PhotoButton
+                  key={src}
                   src={src}
-                  alt={
-                    i === 0
-                      ? `Bilde fra anmeldelse av ${testimonial.name}`
-                      : ""
-                  }
-                  fill
-                  sizes={
-                    hasOnePhoto
-                      ? "(min-width: 1024px) 56rem, 100vw"
-                      : "(min-width: 1024px) 28rem, 50vw"
-                  }
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  index={i}
+                  name={testimonial.name}
+                  hasOnePhoto={hasOnePhoto}
+                  onOpen={openLightbox}
                 />
-                <span className="pointer-events-none absolute inset-0 flex items-end justify-center bg-linear-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <span className="mb-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium text-white md:text-sm">
-                    Se full størrelse
-                  </span>
-                </span>
-              </button>
-            ))}
-          </div>
+              ))}
+            </div>
+          </>
         ) : null}
       </div>
     </motion.article>

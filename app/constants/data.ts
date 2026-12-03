@@ -568,10 +568,8 @@ export const valpekursData = {
   ],
   partners: heroData.sponsors,
   practicalInfo: [
-    { label: "Kursstart", value: "9. november 2026" },
-    { label: "Oppbygging", value: "1 teorikveld og 5 praksiskvelder" },
-    { label: "Tidspunkt", value: "Mandager og onsdager kl. 18.30" },
-    { label: "Periode", value: "9. november – 20. november 2026" },
+    { label: "Tidspunkt", value: "Mandager og onsdager kl. 18.00–19.00" },
+    { label: "Oppbygging", value: "2 kvelder i uka – i 3 uker.\n1 teorikveld og 5 praksiskvelder." },
     {
       label: "Teorikveld",
       value:
@@ -640,10 +638,8 @@ export const grunnkursData = {
   ],
   partners: heroData.sponsors,
   practicalInfo: [
-    { label: "Kursstart", value: "10. november 2026" },
-    { label: "Oppbygging", value: "1 teorikveld og 5 praksiskvelder" },
-    { label: "Tidspunkt", value: "Tirsdager og torsdager kl. 18.30" },
-    { label: "Periode", value: "10. november – 26. november 2026" },
+    { label: "Tidspunkt", value: "Tirsdager og torsdager kl. 18.00–19.00" },
+    { label: "Oppbygging", value: "2 kvelder i uka – i 3 uker.\n1 teorikveld og 5 praksiskvelder." },
     {
       label: "Teorikveld",
       value:
@@ -660,6 +656,89 @@ export const grunnkursData = {
     heading: "Påmelding",
     paragraphs: [
       "Påmelding skjer via «Send forespørsel»-skjemaet. I skjemaet velger man «Grunnkurs» og fyller inn nødvendig informasjon.",
+    ],
+  },
+};
+
+// Videregående kurs Page Data
+export const videregaendeKursData = {
+  title: "Videregående kurs – unghund/voksen",
+  eyebrow: "Kurs",
+  subtitle: "For hunder som har gjennomført grunnkurs eller har tilsvarende ferdigheter",
+  tagline: "Trygghet – Struktur – Relasjon",
+  badge: "Maks 6 deltakere – alle skal bli sett",
+  intro: [
+    "Hos The DogFather foregår treningen i små grupper. Det gir god tid til individuell veiledning og oppfølging, slik at både du og hunden din får best mulig utbytte av kurset.",
+    "Målet med videregående kurs er å videreutvikle samarbeidet mellom hund og eier, lære nye ferdigheter og gjøre allerede innlærte øvelser mer stabile i krevende hverdagssituasjoner.",
+    "Det er stor forskjell på å mestre en øvelse på en rolig treningsplass og å mestre den i et miljø med mennesker, hunder, trafikk, lyder og andre forstyrrelser.",
+    "På videregående kurs bygger jeg videre på ferdighetene fra grunnkurset, samtidig som jeg introduserer nye øvelser. Vanskelighetsgraden økes gradvis gjennom større avstand, lengre varighet og økende forstyrrelser.",
+    "To av praksiskveldene gjennomføres i aktive og trafikkerte miljøer, hvor hund og eier får praktisk erfaring med å håndtere situasjoner de møter i hverdagen.",
+    "Jeg trener med positive og belønningsbaserte metoder, hvor fokus er på samarbeid, mestring, presisjon og treningsglede.",
+  ],
+  sections: [
+    {
+      heading: "På videregående kurs jobber vi blant annet med",
+      listItems: [
+        "Videreutvikling av kontakt og samarbeid",
+        "Posisjonstrening – plass (utgangsstilling), foran og mellom",
+        "Gå fot med kontakt, retningsendringer, temposkifter og stopp",
+        "Avstandskommandering – sitt, dekk og stå",
+        "Innkalling med større avstand og økende forstyrrelser",
+        "Innkalling forbi forstyrrelser",
+        "Sitt, dekk og bli med økt avstand og varighet",
+        "Passering av mennesker og hunder i mer krevende miljøer",
+        "Selvkontroll og impulskontroll",
+        "Ro og avkobling i aktive miljøer",
+        "Videreutvikling av belønning og motivasjon",
+        "Sammensetting av flere kommandoer og øvelser",
+        "Problemløsning og kroppskontroll",
+        "Praktisk bruk av innlærte ferdigheter i ulike miljøer",
+      ],
+    },
+    {
+      heading: "Kurset består av",
+      listItems: [
+        "1 teorikveld",
+        "3 praksiskvelder på ordinær treningsplass",
+        "2 praksiskvelder i aktive og trafikkerte miljøer",
+        "Kursmappe med teori og nyttig informasjon",
+        "Individuell veiledning gjennom hele kurset",
+        "Rabattkort med fordeler hos The DogFathers samarbeidspartnere",
+      ],
+      paragraphs: [
+        "Etter hver kurskveld får du skriftlige hjemmeøvelser som gjør det enkelt å fortsette treningen hjemme frem til neste kurskveld.",
+        "Hele familien er hjertelig velkommen til å delta. Barn fra 12 år og oppover kan gjerne være med og delta aktivt i treningen.",
+      ],
+    },
+  ],
+  partners: heroData.sponsors,
+  practicalInfo: [
+    { label: "Kursstart", value: "26. april 2027" },
+    { label: "Periode", value: "26. april–12. mai 2027" },
+    { label: "Tidspunkt", value: "Mandager og onsdager kl. 18.00–19.00" },
+    { label: "Oppbygging", value: "2 kvelder i uka – i 3 uker.\n1 teorikveld og 5 praksiskvelder." },
+    {
+      label: "Teorikveld",
+      value:
+        "Inntil 2 timer. Gjennomføres i mitt eget teorilokale i Nedre Hjellegate 18 i Skien.",
+    },
+    { label: "Kursplass", value: "Moflata skole ved Skien Fritidspark." },
+    {
+      label: "Praksiskvelder",
+      value:
+        "60 minutter per kurskveld. Tre praksiskvelder gjennomføres på kursplassen. To praksiskvelder gjennomføres i aktive miljøer med mennesker, trafikk og andre naturlige forstyrrelser.",
+    },
+    {
+      label: "Forkunnskaper",
+      value:
+        "Gjennomført grunnkurs hos The DogFather eller en annen hundeskole, eventuelt tilsvarende ferdigheter.",
+    },
+  ],
+  price: "2 450 kr",
+  signup: {
+    heading: "Påmelding",
+    paragraphs: [
+      "Påmelding skjer via «Send forespørsel»-skjemaet. I skjemaet velger man «Videregående kurs – unghund/voksen» og fyller inn nødvendig informasjon.",
     ],
   },
 };
