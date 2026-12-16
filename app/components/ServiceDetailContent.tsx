@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import ServicePricing, { type ServicePricingData } from "./ServicePricing";
 
 interface Service {
   id: string;
@@ -10,6 +11,7 @@ interface Service {
   image: string;
   price?: string;
   priceNote?: string;
+  pricing?: ServicePricingData;
   targetAudience?: string;
   benefits?: string[];
   faq?: Array<{ question: string; answer: string }>;
@@ -90,6 +92,9 @@ export default function ServiceDetailContent({
                 {service.description}
               </p>
             </div>
+
+            {/* Prices and driving terms */}
+            {service.pricing && <ServicePricing pricing={service.pricing} />}
 
             {/* Who It Suits Best */}
             {service.targetAudience && (
