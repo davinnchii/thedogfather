@@ -5,7 +5,6 @@ import Navigation from "../../components/Navigation";
 import Footer from "../../components/Footer";
 import ServiceDetailContent from "../../components/ServiceDetailContent";
 import ContactForm from "../../components/ContactForm";
-import type { ServicePricingData } from "../../components/ServicePricing";
 
 interface ServiceFAQ {
   question: string;
@@ -19,7 +18,6 @@ interface Service {
   image: string;
   price?: string;
   priceNote?: string;
-  pricing?: ServicePricingData;
   targetAudience?: string;
   benefits?: string[];
   faq?: ServiceFAQ[];

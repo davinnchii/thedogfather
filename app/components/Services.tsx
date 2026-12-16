@@ -10,7 +10,6 @@ import {
   ButtonLink,
   Price,
 } from "./ui";
-import ServicePricing, { type ServicePricingData } from "./ServicePricing";
 
 interface ServiceDetail {
   title: string;
@@ -24,7 +23,6 @@ interface Service {
   image: string;
   price?: string;
   priceNote?: string;
-  pricing?: ServicePricingData;
   details: ServiceDetail[];
 }
 
@@ -139,10 +137,6 @@ export default function Services({
                   <p className="text-white-90 mb-6 leading-relaxed">
                     {service.description}
                   </p>
-
-                  {service.pricing && (
-                    <ServicePricing pricing={service.pricing} className="mb-6" />
-                  )}
 
                   {service.details.length > 0 && (
                     <div className="space-y-3 mb-6">
