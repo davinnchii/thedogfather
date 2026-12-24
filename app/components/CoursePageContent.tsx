@@ -24,6 +24,8 @@ export interface CoursePageData {
   partners?: SponsorItem[];
   practicalInfo?: CoursePracticalRow[];
   price?: string;
+  /** Rabatt for tidligere kursdeltakere, vises under prisen */
+  priceDiscount?: string;
   signup?: {
     heading: string;
     paragraphs: string[];
@@ -164,6 +166,11 @@ export default function CoursePageContent({ course }: CoursePageContentProps) {
               {course.price && (
                 <p className="mt-6 pt-5 border-t border-neutral-200/60 text-xl md:text-2xl font-bold text-primary">
                   Pris: {course.price}
+                </p>
+              )}
+              {course.priceDiscount && (
+                <p className="mt-2 text-base md:text-lg font-medium text-on-surface-secondary leading-relaxed">
+                  {course.priceDiscount}
                 </p>
               )}
             </CourseCard>

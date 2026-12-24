@@ -18,19 +18,20 @@ interface ServicePricingProps {
 }
 
 /**
- * Priser og kjørebetingelser for én tjeneste.
+ * Priser, betingelser og tillegg for én tjeneste.
  * Vises både på forsiden (tjenestekortet) og på tjenestens egen side.
  */
 export default function ServicePricing({
   pricing,
-  title = "Priser og kjøring",
+  title = "Priser og betingelser",
   className = "",
 }: ServicePricingProps) {
   return (
     <div
       className={`rounded-lg border border-white/15 bg-black/25 px-4 py-4 md:px-5 shadow-md shadow-black/30 ${className}`.trim()}
     >
-      <h4 className="font-semibold text-highlight mb-3">{title}</h4>
+      <h4 className="font-semibold text-highlight ">{title}</h4>
+      <p className="mb-3 text-xs text-white-80">Gjelder fra 1. januar 2027.</p>
       <div className="space-y-3 text-sm text-white-90 leading-relaxed">
         {pricing.blocks.map((block, idx) => (
           <div key={idx}>
@@ -44,7 +45,7 @@ export default function ServicePricing({
                 ))}
               </ul>
             )}
-            {block.text && <p>{block.text}</p>}
+            {block.text && <p className={block.items ? "mt-1" : undefined}>{block.text}</p>}
           </div>
         ))}
       </div>
