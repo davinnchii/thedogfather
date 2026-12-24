@@ -32,12 +32,42 @@ export const servicesData = {
         "Etter avtale kan jeg låse meg inn mens eier er på jobb. Lufter hunden i nærmiljøet. Perfekt løsning for eiere som jobber og trenger at hunden får luft og bevegelse i løpet av dagen.",
       image: "/gallery/6.jpg",
       price: "350 kr",
+      priceNote: "45 minutter",
+      // Priser, betingelser og tillegg gjeldende fra 1. januar 2027
+      pricing: {
+        blocks: [
+          {
+            items: [
+              "Én hund – 45 minutter: 350 kr",
+              "To hunder fra samme husstand – 45 minutter: 500 kr",
+            ],
+          },
+          {
+            text: "Hundeluftingen foregår i hundens eget nærmiljø og tilpasses hundens alder, behov og aktivitetsnivå.",
+          },
+          {
+            heading: "Kjøretillegg:",
+            items: [
+              "Inntil 30 minutter t/r fra Skien sentrum, inkludert Porsgrunn sentrum: 150 kr",
+              "Over 30 og inntil 60 minutter t/r: 250 kr",
+              "Over 60 minutter t/r: etter avtale",
+            ],
+            text: "Alle transportpriser inkluderer bilkostnader, kjøretid og bompenger.",
+          },
+          {
+            heading: "Tillegg ved ferie og helligdager:",
+            items: [
+              "Offentlige hellig- og høytidsdager og skoleferier, inkludert sommerferien: +100 kr",
+            ],
+            text: "Ordinære søndager har ikke helligdagstillegg. Skoleferiene følger skoleruta til Skien kommune. Ferie- og helligdagstillegg kombineres ikke.",
+          },
+        ],
+      },
       targetAudience:
         "Ideal for eiere som jobber og trenger at hunden får luft og bevegelse i løpet av dagen. Perfekt for hunder som trenger regelmessig mosjon og som kan være alene hjemme.",
       benefits: [
         "Hunden får nødvendig bevegelse og luft i løpet av dagen",
         "Fleksibel løsning - jeg låser meg inn etter avtale",
-        "Inkluderer kjøring til og fra oppdrag",
         "Rabatt for 2 hunder fra samme husstand",
         "Trygg og pålitelig service",
       ],
@@ -45,7 +75,7 @@ export const servicesData = {
         {
           question: "Hvor lenge varer en hundelufting?",
           answer:
-            "En hundelufting varer 45 minutter og inkluderer kjøring til og fra oppdraget.",
+            "En hundelufting varer 45 minutter. Kjøretillegg kommer i tillegg til prisen.",
         },
         {
           question: "Hvordan fungerer det med innlåsing?",
@@ -55,7 +85,7 @@ export const servicesData = {
         {
           question: "Hva koster det for 2 hunder?",
           answer:
-            "For 2 hunder fra samme husstand koster det 450 kr for 45 minutter inkludert kjøring.",
+            "For 2 hunder fra samme husstand koster det 500 kr for 45 minutter.",
         },
         {
           question: "Hvor langt i nærmiljøet lufter du hunden?",
@@ -67,7 +97,7 @@ export const servicesData = {
         {
           title: "45 minutter lufting",
           description:
-            "Inkluderer kjøring til og fra oppdraget.",
+            "Turen tilpasses hundens alder, behov og aktivitetsnivå.",
         },
         {
           title: "Fleksibel innlåsing",
@@ -77,7 +107,7 @@ export const servicesData = {
         {
           title: "Rabatt for flere hunder",
           description:
-            "2 hunder fra samme husstand får pris på 450 kr.",
+            "2 hunder fra samme husstand får pris på 500 kr.",
         },
       ],
     },
@@ -87,7 +117,37 @@ export const servicesData = {
       description:
         "Dagpass hvor hunden får omsorg og oppmerksomhet mens eier er borte. Fleksibel tidslengde tilpasset ditt behov.",
       image: "/gallery/7.jpg",
-      price: "350 kr",
+      price: "400 kr",
+      priceNote: "Inntil 4 timer",
+      // Priser, betingelser og tillegg gjeldende fra 1. januar 2027
+      pricing: {
+        blocks: [
+          {
+            items: [
+              "Én hund – inntil 4 timer: 400 kr",
+              "To hunder fra samme husstand – inntil 4 timer: 600 kr",
+              "Utover 4 timer: 100 kr per påbegynte time",
+              "Fra og med 7. time gjelder døgnpasspris",
+            ],
+          },
+          {
+            heading: "Kjøretillegg ved henting eller levering:",
+            items: [
+              "Inntil 30 minutter t/r fra Skien sentrum, inkludert Porsgrunn sentrum: 150 kr",
+              "Over 30 og inntil 60 minutter t/r: 250 kr",
+              "Over 60 minutter t/r: etter avtale",
+            ],
+            text: "Alle transportpriser inkluderer bilkostnader, kjøretid og bompenger.",
+          },
+          {
+            heading: "Tillegg ved ferie og helligdager:",
+            items: [
+              "Offentlige hellig- og høytidsdager og skoleferier, inkludert sommerferien: +100 kr",
+            ],
+            text: "Ordinære søndager har ikke helligdagstillegg. Skoleferiene følger skoleruta til Skien kommune. Ferie- og helligdagstillegg kombineres ikke.",
+          },
+        ],
+      },
       targetAudience:
         "Perfekt for eiere som trenger dagpass for hunden sin, enten det er noen timer eller hele dagen. Ideelt for hunder som trenger mer oppmerksomhet og omsorg enn ved vanlig hundelufting.",
       benefits: [
@@ -101,7 +161,7 @@ export const servicesData = {
         {
           question: "Hvor lenge kan hunden være på dagpass?",
           answer:
-            "Dagpass kan vare opptil 4 timer for 350 kr. Utover 4 timer legges det til 100 kr per påbegynte time.",
+            "Dagpass koster 400 kr for inntil 4 timer. Utover 4 timer legges det til 100 kr per påbegynte time. Fra og med 7. time gjelder døgnpasspris.",
         },
         {
           question: "Hva inkluderer dagpass?",
@@ -111,29 +171,29 @@ export const servicesData = {
         {
           question: "Hva koster det for 2 hunder?",
           answer:
-            "For 2 hunder fra samme husstand koster dagpass 550 kr, uavhengig av tidslengde (opptil 4 timer).",
+            "For 2 hunder fra samme husstand koster dagpass 600 kr for inntil 4 timer.",
         },
         {
           question: "Hvordan beregnes tillegg for timer over 4 timer?",
           answer:
-            "Utover 4 timer legges det til 100 kr per påbegynte time. For eksempel: 5 timer koster 350 kr + 100 kr = 450 kr.",
+            "Utover 4 timer legges det til 100 kr per påbegynte time. For eksempel: 5 timer koster 400 kr + 100 kr = 500 kr. Fra og med 7. time gjelder døgnpasspris.",
         },
       ],
       details: [
         {
           title: "Opptil 4 timer",
           description:
-            "Standard dagpass på opptil 4 timer for 350 kr.",
+            "Standard dagpass på inntil 4 timer for 400 kr.",
         },
         {
           title: "Fleksibel forlengelse",
           description:
-            "Utover 4 timer legges det til 100 kr per påbegynte time.",
+            "Utover 4 timer legges det til 100 kr per påbegynte time. Fra og med 7. time gjelder døgnpasspris.",
         },
         {
           title: "Rabatt for flere hunder",
           description:
-            "2 hunder fra samme husstand får pris på 550 kr.",
+            "2 hunder fra samme husstand får pris på 600 kr.",
         },
       ],
     },
@@ -143,9 +203,40 @@ export const servicesData = {
       description:
         "Hunden bor i mitt hjem og får full omsorg døgnet rundt. Må kunne omgåes min 2 år gamle Border Collie Krutt. Nordic Nature-fôr inkludert.",
       image: "/dognpass.jpg",
-      price: "650 kr",
-      priceNote:
-        "650 kr per døgn. Ved flere døgn betales døgnpris per døgn. Kun timer etter siste døgn: 100 kr per time. 2 hunder samme husstand: 1.100 kr per døgn.",
+      price: "750 kr",
+      priceNote: "Inntil 24 timer",
+      // Priser, betingelser og tillegg gjeldende fra 1. januar 2027
+      pricing: {
+        blocks: [
+          {
+            items: [
+              "Én hund – inntil 24 timer: 750 kr",
+              "To hunder fra samme husstand – inntil 24 timer: 1 200 kr",
+              "Ekstra timer: 100 kr per påbegynte time",
+              "Fra og med 7. ekstra time beregnes et nytt døgn",
+            ],
+            text: "Tiden beregnes fra leveringstidspunktet.",
+          },
+          {
+            heading: "Kjøretillegg ved henting eller levering:",
+            items: [
+              "Inntil 30 minutter t/r fra Skien sentrum, inkludert Porsgrunn sentrum: 150 kr",
+              "Over 30 og inntil 60 minutter t/r: 250 kr",
+              "Over 60 minutter t/r: etter avtale",
+            ],
+            text: "Alle transportpriser inkluderer bilkostnader, kjøretid og bompenger.",
+          },
+          {
+            heading: "Tillegg ved ferie og helligdager:",
+            items: [
+              "Offentlige hellig- og høytidsdager og skoleferier, inkludert sommerferien: +150 kr per døgn",
+              "Jul, romjul og nyttår (24. desember–1. januar): +250 kr per døgn",
+              "Påskeferien: +250 kr per døgn",
+            ],
+            text: "Ordinære søndager har ikke helligdagstillegg. Skoleferiene følger skoleruta til Skien kommune. Ferie- og helligdagstillegg kombineres ikke.",
+          },
+        ],
+      },
       targetAudience:
         "Perfekt for eiere som skal bort i lengre perioder og ønsker at hunden skal bo i et hjemmemiljø. Hunden må kunne omgåes andre hunder, spesielt min 2 år gamle Border Collie Krutt.",
       benefits: [
@@ -154,13 +245,13 @@ export const servicesData = {
         "Nordic Nature-fôr inkludert",
         "Et norsk premiumfôr med høy kvalitet, rikt på protein og omega-3 – for sunn og aktiv hund.",
         "Sosialisering med min Border Collie Krutt",
-        "Timepris (100 kr) gjelder kun timer etter siste avtalte døgn",
+        "Timepris (100 kr per påbegynte time) gjelder kun timer etter siste avtalte døgn",
       ],
       faq: [
         {
           question: "Hvor lenge kan hunden bo hos deg?",
           answer:
-            "Du betaler døgnpris per døgn. Timer utover siste avtalte døgn faktureres med 100 kr per time.",
+            "Du betaler døgnpris per døgn. Timer utover siste avtalte døgn faktureres med 100 kr per påbegynte time. Fra og med 7. ekstra time beregnes et nytt døgn.",
         },
         {
           question: "Kan flere hunder bo hos deg samtidig?",
@@ -175,12 +266,12 @@ export const servicesData = {
         {
           question: "Hva inkluderer prisen?",
           answer:
-            "Prisen inkluderer omsorg, opphold, og Nordic Nature-fôr. For 2 hunder fra samme husstand koster det 1.100 kr per døgn.",
+            "Prisen inkluderer omsorg, opphold, og Nordic Nature-fôr. For 2 hunder fra samme husstand koster det 1 200 kr per døgn.",
         },
         {
           question: "Hvordan beregnes tillegg for timer over siste døgn?",
           answer:
-            "Kun timer etter siste avtalte døgn: 100 kr per time. Eksempel: 26 timer (ett døgn + 2 timer) blir 650 kr + 200 kr = 850 kr.",
+            "Ekstra timer koster 100 kr per påbegynte time, regnet fra leveringstidspunktet. Eksempel: 26 timer (ett døgn + 2 timer) blir 750 kr + 200 kr = 950 kr. Fra og med 7. ekstra time beregnes et nytt døgn.",
         },
       ],
       details: [
@@ -207,8 +298,25 @@ export const servicesData = {
       description:
         "Privat hundetrening i ulike miljøer. Ute i miljøer i nærheten av treningslokale, innendørs treningslokale på 150 kvm, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
       image: "/gallery/12.jpg",
-      price: "650 kr",
-      priceNote: "60 minutter",
+      price: "800 kr",
+      priceNote: "60 minutter, inkludert kjøring inntil 30 minutter t/r",
+      // Priser, betingelser og tillegg gjeldende fra 1. januar 2027
+      pricing: {
+        blocks: [
+          {
+            heading: "Privattime – 60 minutter:",
+            items: [
+              "Inkludert kjøring inntil 30 minutter t/r: 800 kr",
+              "Inkludert kjøring over 30 og inntil 60 minutter t/r: 900 kr",
+              "Over 60 minutter t/r: etter avtale",
+            ],
+            text: "Alle transportpriser inkluderer bilkostnader, kjøretid og bompenger.",
+          },
+          {
+            text: "Treningen foregår i mitt treningslokale, utendørs, i relevante miljøer eller hjemme hos kunden etter avtale.",
+          },
+        ],
+      },
       targetAudience:
         "Perfekt for eiere som ønsker personlig tilpasset trening for hunden sin. Ideelt for hunder som trenger spesialisert oppfølging eller eiere som ønsker å lære sammen med hunden sin.",
       benefits: [
@@ -222,7 +330,7 @@ export const servicesData = {
         {
           question: "Hvor lenge varer en treningsøkt?",
           answer:
-            "En treningsøkt varer 60 minutter og koster 650 kr.",
+            "En treningsøkt varer 60 minutter og koster 800 kr, inkludert kjøring inntil 30 minutter t/r.",
         },
         {
           question: "Hvor kan treningen foregå?",
@@ -232,7 +340,7 @@ export const servicesData = {
         {
           question: "Kan jeg få trening hjemme hos meg?",
           answer:
-            "Ja, jeg tilbyr også trening hjemme hos kunde. Dette koster 650 kr + 150 kr for kjøring og reisetid i Skien/Porsgrunn.",
+            "Ja, jeg tilbyr også trening hjemme hos kunde. Prisen er 800 kr inkludert kjøring inntil 30 minutter t/r, og 900 kr inkludert kjøring over 30 og inntil 60 minutter t/r. Over 60 minutter t/r avtales prisen.",
         },
         {
           question: "Hva slags trening tilbyr du?",
@@ -254,30 +362,36 @@ export const servicesData = {
         {
           title: "Hjemmetrening",
           description:
-            "Mulighet for trening hjemme hos deg med tillegg for kjøring og reisetid i Skien/Porsgrunn.",
+            "Mulighet for trening hjemme hos deg. Kjøring inntil 30 minutter t/r er inkludert i prisen på 800 kr.",
         },
       ],
     },
   ],
   /** Vises rett under «Mine tjenester» på prislisten */
   seasonalAddendum: {
-    title: "Tillegg – røde dager og høysesong",
-    intro: "Sommer (uke 26–32) regnes som høysesong.",
+    title: "Tillegg ved ferie og helligdager",
+    intro:
+      "Gjelder fra 1. januar 2027. Skoleferiene følger skoleruta til Skien kommune.",
     blocks: [
       {
-        heading: "Røde dager og skoleferier",
+        heading:
+          "Offentlige hellig- og høytidsdager og skoleferier, inkludert sommerferien",
         lines: [
-          "+100 kr per døgn for døgnpass",
-          "+50 kr for dagpass og hundelufting",
+          "+150 kr per døgn for døgnpass",
+          "+100 kr for dagpass og hundelufting",
         ],
       },
       {
-        heading: "Jul, nyttår og påske",
-        lines: ["+200 kr per døgn for døgnpass"],
+        heading: "Jul, romjul og nyttår (24. desember–1. januar)",
+        lines: ["+250 kr per døgn for døgnpass"],
+      },
+      {
+        heading: "Påskeferien",
+        lines: ["+250 kr per døgn for døgnpass"],
       },
     ],
     footnote:
-      "Tillegg gjelder per døgn, uavhengig av om det er én eller to hunder fra samme husstand.",
+      "Ordinære søndager har ikke helligdagstillegg. Ferie- og helligdagstillegg kombineres ikke. Tillegg gjelder per døgn, uavhengig av om det er én eller to hunder fra samme husstand.",
   },
 };
 
@@ -652,6 +766,8 @@ export const grunnkursData = {
     },
   ],
   price: "2 450 kr",
+  priceDiscount:
+    "Tidligere deltakere på valpekurs eller grunnkurs hos The DogFather får 300 kr i rabatt. Kurspris med rabatt: 2 150 kr.",
   signup: {
     heading: "Påmelding",
     paragraphs: [
@@ -735,6 +851,8 @@ export const videregaendeKursData = {
     },
   ],
   price: "2 450 kr",
+  priceDiscount:
+    "Tidligere deltakere på valpekurs eller grunnkurs hos The DogFather får 300 kr i rabatt. Kurspris med rabatt: 2 150 kr.",
   signup: {
     heading: "Påmelding",
     paragraphs: [

@@ -146,23 +146,27 @@ export default function VilkarPage() {
 
               <div className="rounded-xl border border-white/15 bg-black/15 px-4 py-4">
                 <h3 className="text-base font-semibold text-foreground mb-2">
-                  Tillegg – røde dager og høysesong
+                  Tillegg ved ferie og helligdager
                 </h3>
                 <p className="text-muted mb-3">
-                  Sommer (uke 26–32) regnes som høysesong.
+                  Gjelder fra 1. januar 2027. Skoleferiene følger skoleruta til Skien kommune.
                 </p>
                 <div className="space-y-3">
                   <p>
-                    <span className="font-semibold text-foreground">Røde dager og skoleferier:</span>{" "}
-                    +100 kr per døgn for døgnpass; +50 kr for dagpass og hundelufting.
+                    <span className="font-semibold text-foreground">Offentlige hellig- og høytidsdager og skoleferier, inkludert sommerferien:</span>{" "}
+                    +150 kr per døgn for døgnpass; +100 kr for dagpass og hundelufting.
                   </p>
                   <p>
-                    <span className="font-semibold text-foreground">Jul, nyttår og påske:</span>{" "}
-                    +200 kr per døgn for døgnpass.
+                    <span className="font-semibold text-foreground">Jul, romjul og nyttår (24. desember–1. januar):</span>{" "}
+                    +250 kr per døgn for døgnpass.
+                  </p>
+                  <p>
+                    <span className="font-semibold text-foreground">Påskeferien:</span>{" "}
+                    +250 kr per døgn for døgnpass.
                   </p>
                 </div>
                 <p className="mt-3 text-sm text-muted">
-                  Tillegg gjelder per døgn, uavhengig av om det er én eller to hunder fra samme husstand.
+                  Ordinære søndager har ikke helligdagstillegg. Ferie- og helligdagstillegg kombineres ikke. Tillegg gjelder per døgn, uavhengig av om det er én eller to hunder fra samme husstand.
                 </p>
               </div>
             </section>
@@ -224,7 +228,7 @@ export default function VilkarPage() {
                 9. Transport
               </h2>
               <p className="mb-3">
-                Henting og levering innen Skien og Porsgrunn kan avtales mot et tillegg på kr 150 tur/retur.
+                Priser for henting, levering og kjøring fremgår under hver enkelt tjeneste på nettsiden.
               </p>
               <p className="mb-3">
                 All transport skjer i krasjtestet MIMsafe Variocage-bur eller med krasjtestet MIMsafe Allsafe-sikkerhetssele, testet i henhold til ISO 27955:2010.
