@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef } from "react";
+import { whyCourseData } from "../../constants/data";
 
 const COURSE_LINKS = [
   { label: "Valpekurs", href: "/valpekurs" },
@@ -23,7 +24,7 @@ const HeroIntro = forwardRef<HTMLHeadingElement, HeroIntroProps>(
           {pageTitle} – {pageSubtitle}
         </h1>
 
-        <div className="max-w-xl mx-auto">
+        <div className="max-w-xl mx-auto max-md:[@media(max-height:700px)]:mt-8">
           <div className="mb-4">
             <p className="text-[0.65rem] md:text-[0.8rem] tracking-[0.35em] uppercase text-on-inverse/90 font-semibold text-center">
               Trygghet &ndash; Struktur &ndash; Relasjon
@@ -41,7 +42,7 @@ const HeroIntro = forwardRef<HTMLHeadingElement, HeroIntroProps>(
           </h2>
         </div>
 
-        <div className="mt-10 md:mt-0">
+        <div className="mt-10 max-md:[@media(max-height:700px)]:mt-1 md:mt-0">
           <div className="flex flex-col items-center gap-3">
             <a
               href="#contact"
@@ -53,7 +54,7 @@ const HeroIntro = forwardRef<HTMLHeadingElement, HeroIntroProps>(
 
           <nav
             aria-label="Kurs"
-            className="mt-6 flex flex-wrap items-center justify-center gap-2 md:gap-3"
+            className="mt-6 max-md:[@media(max-height:700px)]:mt-4 flex flex-wrap items-center justify-center gap-2 md:gap-3"
           >
             {COURSE_LINKS.map((course) => (
               <a
@@ -65,6 +66,15 @@ const HeroIntro = forwardRef<HTMLHeadingElement, HeroIntroProps>(
               </a>
             ))}
           </nav>
+
+          <div className="mt-2 md:mt-3 flex justify-center">
+            <a
+              href={whyCourseData.href}
+              className="px-3.5 py-1.5 md:px-5 md:py-2 rounded-full bg-surface-dark/80 border border-primary-700/60 text-xs md:text-sm font-semibold text-on-inverse tracking-wide shadow-lg backdrop-blur-sm hover:bg-surface-dark hover:border-primary-600/70 transition-all"
+            >
+              {whyCourseData.title}
+            </a>
+          </div>
         </div>
       </>
     );

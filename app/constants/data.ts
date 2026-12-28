@@ -299,18 +299,15 @@ export const servicesData = {
         "Privat hundetrening i ulike miljøer. Ute i miljøer i nærheten av treningslokale, innendørs treningslokale på 150 kvm, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
       image: "/gallery/12.jpg",
       price: "800 kr",
-      priceNote: "60 minutter, inkludert kjøring inntil 30 minutter t/r",
+      priceNote: "60 minutter, uansett hvor treningen foregår",
       // Priser, betingelser og tillegg gjeldende fra 1. januar 2027
       pricing: {
         blocks: [
           {
-            heading: "Privattime – 60 minutter:",
             items: [
-              "Inkludert kjøring inntil 30 minutter t/r: 800 kr",
-              "Inkludert kjøring over 30 og inntil 60 minutter t/r: 900 kr",
-              "Over 60 minutter t/r: etter avtale",
+              "Privattime – 60 minutter: 800 kr",
+              "Samme pris uansett hvor treningen foregår",
             ],
-            text: "Alle transportpriser inkluderer bilkostnader, kjøretid og bompenger.",
           },
           {
             text: "Treningen foregår i mitt treningslokale, utendørs, i relevante miljøer eller hjemme hos kunden etter avtale.",
@@ -330,7 +327,7 @@ export const servicesData = {
         {
           question: "Hvor lenge varer en treningsøkt?",
           answer:
-            "En treningsøkt varer 60 minutter og koster 800 kr, inkludert kjøring inntil 30 minutter t/r.",
+            "En treningsøkt varer 60 minutter og koster 800 kr, uansett hvor treningen foregår.",
         },
         {
           question: "Hvor kan treningen foregå?",
@@ -340,7 +337,7 @@ export const servicesData = {
         {
           question: "Kan jeg få trening hjemme hos meg?",
           answer:
-            "Ja, jeg tilbyr også trening hjemme hos kunde. Prisen er 800 kr inkludert kjøring inntil 30 minutter t/r, og 900 kr inkludert kjøring over 30 og inntil 60 minutter t/r. Over 60 minutter t/r avtales prisen.",
+            "Ja, jeg tilbyr også trening hjemme hos kunde. Prisen er 800 kr, den samme som ellers.",
         },
         {
           question: "Hva slags trening tilbyr du?",
@@ -362,7 +359,7 @@ export const servicesData = {
         {
           title: "Hjemmetrening",
           description:
-            "Mulighet for trening hjemme hos deg. Kjøring inntil 30 minutter t/r er inkludert i prisen på 800 kr.",
+            "Mulighet for trening hjemme hos deg. Prisen er 800 kr, den samme som ellers.",
         },
       ],
     },
@@ -633,6 +630,24 @@ export const educationData = {
       ],
     },
   ],
+};
+
+// Hvorfor gå på kurs Page Data
+export const whyCourseData = {
+  title: "Hvorfor gå på kurs hos The DogFather?",
+  href: "/hvorfor-kurs",
+  paragraphs: [
+    "Hos The DogFather får du ikke bare et hundekurs. Du får kunnskap, veiledning og praktiske verktøy du kan ta med deg videre i hverdagen.",
+    "Jeg driver The DogFather alene, og derfor møter du meg gjennom hele kurset. Det gir meg mulighet til å bli kjent med deg og hunden din og følge utviklingen deres.",
+    "Jeg har maks 6 hunder på hvert kurs. Små grupper er et bevisst valg. Alle skal bli sett og få individuell veiledning.",
+    "Kurset går over 3 uker, med 1 teorikveld og 5 praksiskvelder. Vi møtes to ganger i uken, slik at du får mulighet til å trene mellom samlingene og komme tilbake med erfaringer og spørsmål.",
+    "By- og miljøtrening er en viktig del av kursopplegget. Her får du veiledning i hvordan øvelsene kan videreføres i miljøer med ulike inntrykk og forstyrrelser, tilpasset kursnivået.",
+    "Du får også din egen kursmappe med råd og veiledning, som du kan bruke både under og etter kurset. Før du går hjem fra praksiskveldene, får du skriftlige hjemmeøvelser som jeg gjennomgår sammen med deg.",
+    "Hos The DogFather handler det ikke om å få den perfekte hunden. Det handler om å forstå hunden du faktisk har, bygge gode vaner og videreutvikle samarbeidet mellom hund og eier.",
+    "Jeg legger vekt på gradvis innlæring og realistiske forventninger. Hundens utvikling vil variere ut fra alder, individuelle egenskaper, tidligere erfaringer og eierens videre trening mellom og etter kurskveldene.",
+  ],
+  tagline: "Trygghet – Struktur – Relasjon",
+  closing: "Det er grunnlaget for alt jeg gjør hos The DogFather.",
 };
 
 // Valpekurs Page Data
