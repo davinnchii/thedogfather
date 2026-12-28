@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container, SectionTitle } from "./ui";
+import { whyCourseData } from "../constants/data";
 import SponsorsStrip, { type SponsorItem } from "./SponsorsStrip";
 
 export interface CourseSection {
@@ -136,6 +137,15 @@ export default function CoursePageContent({ course }: CoursePageContentProps) {
               )}
             </CourseCard>
           ))}
+
+          <div className="text-center">
+            <Link
+              href={whyCourseData.href}
+              className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm md:text-base font-semibold text-on-primary hover:bg-primary/90 transition-colors"
+            >
+              {whyCourseData.title}
+            </Link>
+          </div>
 
           {course.partners && course.partners.length > 0 && (
             <CourseCard heading="Samarbeidspartnere">
