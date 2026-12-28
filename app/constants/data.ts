@@ -299,15 +299,18 @@ export const servicesData = {
         "Privat hundetrening i ulike miljøer. Ute i miljøer i nærheten av treningslokale, innendørs treningslokale på 150 kvm, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
       image: "/gallery/12.jpg",
       price: "800 kr",
-      priceNote: "60 minutter, uansett hvor treningen foregår",
+      priceNote: "60 minutter, inkludert kjøring inntil 30 minutter t/r",
       // Priser, betingelser og tillegg gjeldende fra 1. januar 2027
       pricing: {
         blocks: [
           {
+            heading: "Privattime – 60 minutter:",
             items: [
-              "Privattime – 60 minutter: 800 kr",
-              "Samme pris uansett hvor treningen foregår",
+              "Inkludert kjøring inntil 30 minutter t/r: 800 kr",
+              "Inkludert kjøring over 30 og inntil 60 minutter t/r: 900 kr",
+              "Over 60 minutter t/r: etter avtale",
             ],
+            text: "Alle transportpriser inkluderer bilkostnader, kjøretid og bompenger.",
           },
           {
             text: "Treningen foregår i mitt treningslokale, utendørs, i relevante miljøer eller hjemme hos kunden etter avtale.",
@@ -327,7 +330,7 @@ export const servicesData = {
         {
           question: "Hvor lenge varer en treningsøkt?",
           answer:
-            "En treningsøkt varer 60 minutter og koster 800 kr, uansett hvor treningen foregår.",
+            "En treningsøkt varer 60 minutter og koster 800 kr, inkludert kjøring inntil 30 minutter t/r.",
         },
         {
           question: "Hvor kan treningen foregå?",
@@ -337,7 +340,7 @@ export const servicesData = {
         {
           question: "Kan jeg få trening hjemme hos meg?",
           answer:
-            "Ja, jeg tilbyr også trening hjemme hos kunde. Prisen er 800 kr, den samme som ellers.",
+            "Ja, jeg tilbyr også trening hjemme hos kunde. Prisen er 800 kr inkludert kjøring inntil 30 minutter t/r, og 900 kr inkludert kjøring over 30 og inntil 60 minutter t/r. Over 60 minutter t/r avtales prisen.",
         },
         {
           question: "Hva slags trening tilbyr du?",
@@ -359,7 +362,7 @@ export const servicesData = {
         {
           title: "Hjemmetrening",
           description:
-            "Mulighet for trening hjemme hos deg. Prisen er 800 kr, den samme som ellers.",
+            "Mulighet for trening hjemme hos deg. Kjøring inntil 30 minutter t/r er inkludert i prisen på 800 kr.",
         },
       ],
     },
