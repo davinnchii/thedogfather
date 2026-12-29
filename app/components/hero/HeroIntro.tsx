@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef } from "react";
-import { whyCourseData } from "../../constants/data";
+import { trainingIntro, whyCourseData } from "../../constants/data";
 
 const COURSE_LINKS = [
   { label: "Valpekurs", href: "/valpekurs" },
@@ -24,7 +24,7 @@ const HeroIntro = forwardRef<HTMLHeadingElement, HeroIntroProps>(
           {pageTitle} – {pageSubtitle}
         </h1>
 
-        <div className="max-w-xl mx-auto max-md:[@media(max-height:700px)]:mt-8">
+        <div className="max-w-xl mx-auto max-md:[@media(max-height:700px)]:mt-8 md:max-xl:max-w-xs md:max-xl:-translate-x-38">
           <div className="mb-4">
             <p className="text-[0.65rem] md:text-[0.8rem] tracking-[0.35em] uppercase text-on-inverse/90 font-semibold text-center">
               Trygghet &ndash; Struktur &ndash; Relasjon
@@ -34,11 +34,9 @@ const HeroIntro = forwardRef<HTMLHeadingElement, HeroIntroProps>(
 
           <h2
             ref={ref}
-            className="text-base md:text-xl lg:text-2xl text-on-inverse/90 font-medium mt-2 md:mt-4 italic text-center [text-shadow:1px_1px_4px_rgba(0,0,0,0.5)] mb-6"
+            className="text-base md:text-lg xl:text-2xl max-md:[@media(max-height:700px)]:text-sm text-on-inverse/90 font-medium mt-2 md:mt-4 italic text-center [text-shadow:1px_1px_4px_rgba(0,0,0,0.5)] mb-6 max-md:[@media(max-height:700px)]:mb-4"
           >
-            &ldquo;Hos meg er hunden en del av hverdagen – ikke satt til side.
-            <br />
-            Små grupper, trygge rammer og personlig oppfølging.&rdquo;
+            &ldquo;{trainingIntro}&rdquo;
           </h2>
         </div>
 

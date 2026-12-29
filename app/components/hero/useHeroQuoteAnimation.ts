@@ -13,7 +13,7 @@ export function useHeroQuoteAnimation(
     if (!el) return;
 
     const split = new SplitType(el, {
-      types: "lines,words,chars",
+      types: "words,chars",
       tagName: "span",
     });
 
