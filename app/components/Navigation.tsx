@@ -178,12 +178,23 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
                 className="absolute left-3 sm:left-4 lg:left-5 xl:left-6 top-1/2 -translate-y-1/2 z-10 flex items-center transition-opacity hover:opacity-80"
                 aria-label="Til forsiden"
               >
+                {/* Below lg there is no room for the tagline next to the links */}
+                <Image
+                  src="/nav_logo_mark.png"
+                  alt="The DogFather"
+                  width={600}
+                  height={475}
+                  sizes="80px"
+                  className="lg:hidden h-14 w-auto"
+                  priority
+                />
+                {/* Heights leave 0.5rem above and below within the bar's min-height */}
                 <Image
                   src="/nav_logo.png"
                   alt="The DogFather"
                   width={250}
-                  height={100}
-                  className="object-contain h-14 md:h-16 lg:h-20 xl:h-24 2xl:h-28 w-auto"
+                  height={101}
+                  className="hidden lg:block lg:h-[4.5rem] xl:h-20 w-auto"
                   priority
                 />
               </Link>
@@ -283,11 +294,12 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
           {withLogo && (
             <div className="flex items-center">
               <Image
-                src="/nav_logo.png"
+                src="/nav_logo_mark.png"
                 alt="The DogFather"
-                width={120}
-                height={48}
-                className="object-contain h-10 w-auto"
+                width={600}
+                height={475}
+                sizes="80px"
+                className="h-10 w-auto"
                 priority
               />
             </div>
