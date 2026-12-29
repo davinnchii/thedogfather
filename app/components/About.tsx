@@ -18,7 +18,7 @@ interface AboutProps {
 }
 
 export default function About({
-  title = "Om The Dogfather",
+  title = "Om The DogFather",
   sections,
   signature,
   id = "qualifications",
@@ -132,7 +132,7 @@ export default function About({
                   {section.linkToServices && (
                     <div className="mt-2">
                       <PillLink href="#services">
-                        Se pris og tjenester
+                        Se priser og tjenester
                       </PillLink>
                     </div>
                   )}

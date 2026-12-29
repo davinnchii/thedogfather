@@ -9,7 +9,7 @@ export default function JsonLd() {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "PetService"],
     "@id": `${siteUrl}/#business`,
-    name: "The Dogfather",
+    name: "The DogFather",
     alternateName: "The DogFather Skien",
     description:
       "Hundelufting, dagpass, døgnpass og privat hundetrening i Skien. Trygghet, struktur og relasjon.",

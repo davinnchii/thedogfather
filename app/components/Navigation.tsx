@@ -21,10 +21,10 @@ interface NavigationProps {
 }
 
 const NAV_LINKS: NavLink[] = [
-  { label: "Pris & tjenester", compactLabel: "Priser", href: "/#services" },
+  { label: "Priser & tjenester", compactLabel: "Priser", href: "/#services" },
   { label: "Valpekurs", href: "/valpekurs" },
   {
-    label: "Grunnkurs – Unghund",
+    label: "Grunnkurs – unghund/voksen",
     compactLabel: "Grunnkurs",
     href: "/grunnkurs",
     mobileLabel: "Grunnkurs",
@@ -181,7 +181,7 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
                 {/* Below lg there is no room for the tagline next to the links */}
                 <Image
                   src="/nav_logo_mark.png"
-                  alt="The Dogfather"
+                  alt="The DogFather"
                   width={600}
                   height={475}
                   sizes="80px"
@@ -191,7 +191,7 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
                 {/* Heights leave 0.5rem above and below within the bar's min-height */}
                 <Image
                   src="/nav_logo.png"
-                  alt="The Dogfather"
+                  alt="The DogFather"
                   width={250}
                   height={101}
                   className="hidden lg:block lg:h-[4.5rem] xl:h-20 w-auto"
@@ -295,7 +295,7 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
             <div className="flex items-center">
               <Image
                 src="/nav_logo_mark.png"
-                alt="The Dogfather"
+                alt="The DogFather"
                 width={600}
                 height={475}
                 sizes="80px"
@@ -351,7 +351,7 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
                 >
                   <Image
                     src="/nav_logo.png"
-                    alt="The Dogfather"
+                    alt="The DogFather"
                     width={200}
                     height={100}
                     className="object-contain h-auto w-auto"

@@ -3,7 +3,7 @@ import Logo from "../components/Logo";
 export const metadata = {
   title: "Salgsvilkår",
   description:
-    "Les salgsvilkår for The Dogfather – vaksine og forsikring, avbestilling, betaling, transport, angrerett, reklamasjon og kontaktinformasjon.",
+    "Les salgsvilkår for The DogFather – vaksine og forsikring, avbestilling, betaling, transport, angrerett, reklamasjon og kontaktinformasjon.",
   alternates: { canonical: "/vilkar" },
 };
 
@@ -32,7 +32,7 @@ export default function VilkarPage() {
               Salgsvilkår
             </h1>
             <p className="mt-4 text-base md:text-lg text-muted max-w-2xl">
-              Under finner du vilkår som gjelder for kjøp av tjenester hos The Dogfather.
+              Under finner du vilkår som gjelder for kjøp av tjenester hos The DogFather.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
@@ -52,7 +52,7 @@ export default function VilkarPage() {
           <div className="space-y-8 text-sm md:text-base leading-relaxed bg-surface-dark/5 rounded-2xl border border-neutral-200/70 px-5 py-6 md:px-8 md:py-8 shadow-sm">
             <section>
               <p className="text-sm uppercase tracking-[0.2em] text-muted mb-2">
-                Salgsvilkår – The Dogfather
+                Salgsvilkår – The DogFather
               </p>
               <h2 className="text-lg md:text-xl font-semibold text-foreground mb-2">
                 Vilkår før opphold
@@ -84,7 +84,7 @@ export default function VilkarPage() {
                 3. Parter
               </h2>
               <p className="mb-3">
-                Selger er The Dogfather v/ Will Smith, organisasjonsnummer 987 653 299.
+                Selger er The DogFather v/ Will Smith, organisasjonsnummer 987 653 299.
               </p>
               <div className="space-y-2">
                 <div>
@@ -126,9 +126,9 @@ export default function VilkarPage() {
               <h2 className="text-lg md:text-xl font-semibold text-foreground mb-2">
                 4. Tjenester
               </h2>
-              <p className="mb-3">The Dogfather tilbyr tjenester innen:</p>
+              <p className="mb-3">The DogFather tilbyr tjenester innen:</p>
               <ul className="list-disc list-outside pl-5 space-y-1">
-                <li>Dagspass</li>
+                <li>Dagpass</li>
                 <li>Døgnpass</li>
                 <li>Hundelufting</li>
                 <li>Kurs og trening</li>
@@ -182,7 +182,7 @@ export default function VilkarPage() {
                 Bestillingen anses som bekreftet først når betaling er mottatt.
               </p>
               <p>
-                Ved manglende betaling forbeholder The Dogfather seg retten til å avlyse avtalen.
+                Ved manglende betaling forbeholder The DogFather seg retten til å avlyse avtalen.
               </p>
             </section>
 
@@ -235,7 +235,7 @@ export default function VilkarPage() {
               </p>
               <p className="mb-3">Hundens sikkerhet under transport har høyeste prioritet.</p>
               <p>
-                The Dogfather forbeholder seg retten til å avvise transport dersom det vurderes som uforsvarlig.
+                The DogFather forbeholder seg retten til å avvise transport dersom det vurderes som uforsvarlig.
               </p>
             </section>
 
@@ -256,7 +256,7 @@ export default function VilkarPage() {
                 11. Reklamasjon
               </h2>
               <p className="mb-3">
-                Dersom kunden mener det foreligger en mangel ved tjenesten, må dette meldes til The Dogfather så snart som mulig.
+                Dersom kunden mener det foreligger en mangel ved tjenesten, må dette meldes til The DogFather så snart som mulig.
               </p>
               <p>Henvendelser behandles fortløpende.</p>
             </section>
@@ -276,7 +276,7 @@ export default function VilkarPage() {
                 13. Bestilling og kontakt
               </h2>
               <p className="mb-3">
-                Forespørsler og bestillinger skjer via e‑post eller annet avtalt system.
+                Alle nye forespørsler sendes via forespørselsskjemaet på nettsiden.
               </p>
               <p className="mb-3">
                 Bestillingen er bindende når den er bekreftet og betaling er mottatt.
@@ -287,7 +287,7 @@ export default function VilkarPage() {
 
               <div className="text-sm text-muted space-y-1">
                 <p>Med vennlig hilsen</p>
-                <p className="font-semibold text-foreground">Will – The Dogfather</p>
+                <p className="font-semibold text-foreground">Will – The DogFather</p>
               </div>
             </section>
           </div>

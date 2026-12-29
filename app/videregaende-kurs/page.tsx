@@ -8,7 +8,7 @@ import { videregaendeKursData, footerData } from "../constants/data";
 export const metadata: Metadata = {
   title: "Videregående kurs – unghund/voksen",
   description:
-    "Videregående kurs for hunder som har gjennomført grunnkurs eller har tilsvarende ferdigheter – videreutvikle samarbeid og stabile ferdigheter i krevende hverdagsmiljøer hos The Dogfather.",
+    "Videregående kurs for hunder som har gjennomført grunnkurs eller har tilsvarende ferdigheter – videreutvikle samarbeid og stabile ferdigheter i krevende hverdagsmiljøer hos The DogFather.",
   alternates: { canonical: "/videregaende-kurs" },
 };
 
