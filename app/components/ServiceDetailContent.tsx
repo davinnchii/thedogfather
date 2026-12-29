@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import Philosophy from "./Philosophy";
 import ServicePricing, { type ServicePricingData } from "./ServicePricing";
 
 interface Service {
@@ -9,6 +10,7 @@ interface Service {
   title: string;
   description: string;
   descriptionExtra?: string;
+  showPhilosophy?: boolean;
   image: string;
   price?: string;
   priceNote?: string;
@@ -96,6 +98,9 @@ export default function ServiceDetailContent({
                 <p className="text-white-90 leading-relaxed mt-3">
                   {service.descriptionExtra}
                 </p>
+              )}
+              {service.showPhilosophy && (
+                <Philosophy variant="dark" className="mt-5" />
               )}
             </div>
 

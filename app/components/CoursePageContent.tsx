@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container, SectionTitle } from "./ui";
 import { whyCourseData } from "../constants/data";
+import Philosophy from "./Philosophy";
 import SponsorsStrip, { type SponsorItem } from "./SponsorsStrip";
 
 export interface CourseSection {
@@ -18,7 +19,6 @@ export interface CoursePageData {
   title: string;
   eyebrow?: string;
   subtitle?: string;
-  tagline?: string;
   badge?: string;
   intro: string[];
   sections: CourseSection[];
@@ -78,16 +78,11 @@ export default function CoursePageContent({ course }: CoursePageContentProps) {
           {course.title}
         </SectionTitle>
 
-        {(course.subtitle || course.tagline || course.badge) && (
+        {(course.subtitle || course.badge) && (
           <div className="mb-10 text-center space-y-2">
             {course.subtitle && (
               <p className="text-lg md:text-xl font-semibold text-on-surface">
                 {course.subtitle}
-              </p>
-            )}
-            {course.tagline && (
-              <p className="text-base md:text-lg font-medium text-primary tracking-wide">
-                {course.tagline}
               </p>
             )}
             {course.badge && (
@@ -100,6 +95,7 @@ export default function CoursePageContent({ course }: CoursePageContentProps) {
 
         {course.intro.length > 0 && (
           <div className="mb-8 md:mb-10 rounded-xl border border-neutral-200/60 bg-surface/80 px-5 py-6 md:px-8 md:py-8 shadow-md space-y-3">
+            <Philosophy className="mb-5" />
             {course.intro.map((paragraph, index) => (
               <p
                 key={index}
