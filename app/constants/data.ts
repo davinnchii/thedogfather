@@ -874,9 +874,9 @@ export const videregaendeKursData = {
   ],
   partners: heroData.sponsors,
   practicalInfo: [
-    { label: "Kursstart", value: "26. april 2027" },
-    { label: "Periode", value: "26. april–12. mai 2027" },
-    { label: "Tidspunkt", value: "Mandager og onsdager kl. 18.00–19.00" },
+    { label: "Kursstart", value: "13. april 2027" },
+    { label: "Periode", value: "13.–29. april 2027" },
+    { label: "Tidspunkt", value: "Tirsdager og torsdager kl. 18.00–19.00" },
     { label: "Oppbygging", value: "2 kvelder i uka – i 3 uker.\n1 teorikveld og 5 praksiskvelder." },
     {
       label: "Teorikveld",
