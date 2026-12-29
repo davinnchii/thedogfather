@@ -925,9 +925,9 @@ export const footerData = {
   email: "will@thedogfather.no",
   address: "Nedre Hjellegate 18, 3724 Skien",
   /** Åpningstider, én linje per element. Vises i bunnteksten når listen ikke er tom. */
-  openingHours: [] as string[],
+  openingHours: ["Døgnåpent, alle dager i uken (24/7)."],
   visitNote:
-    "Alle besøk, konsultasjoner, levering og henting av hund skjer etter forhåndsavtale.",
+    "Alle nye forespørsler sendes via forespørselsskjemaet på nettsiden. Besøk, konsultasjoner, levering og henting av hund skjer kun etter forhåndsavtale.",
   /** Google Maps / business search URL for directions and reviews. Points to Google search for The DogFather Skien. */
   googleMapsUrl: "https://www.google.com/search?q=The+DogFather+Skien",
 };
