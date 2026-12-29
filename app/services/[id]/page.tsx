@@ -17,6 +17,7 @@ interface Service {
   title: string;
   description: string;
   descriptionExtra?: string;
+  showPhilosophy?: boolean;
   image: string;
   price?: string;
   priceNote?: string;

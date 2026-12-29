@@ -9,6 +9,7 @@ import News from "./components/News";
 import Testimonials from "./components/Testimonials";
 import TestimonialsCTA from "./components/TestimonialsCTA";
 import Footer from "./components/Footer";
+import Philosophy from "./components/Philosophy";
 import UnderConstruction from "./components/UnderConstruction";
 import ContactForm from "./components/ContactForm";
 import About from "./components/About";
@@ -89,6 +90,8 @@ export default function HomeClient() {
           <SponsorsStrip sponsors={heroData.sponsors} variant="surface" />
         </div>
       )}
+
+      <Philosophy variant="band" />
 
       <TrackedSection
         sectionId="qualifications"

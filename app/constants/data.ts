@@ -14,6 +14,15 @@ export const heroData = {
   ],
 };
 
+/** Treningsfilosofien. Vises på forsiden, kurssidene og privat hundetrening (se Philosophy.tsx) */
+export const philosophyData = {
+  lines: [
+    "Målet er ikke å skape perfekte hunder.",
+    "Målet er å gi hund og eier verktøy som fungerer i hverdagen.",
+  ],
+  tagline: "Trygghet – Struktur – Relasjon",
+};
+
 /** Vises på forsiden og under beskrivelsen av privat hundetrening */
 export const trainingIntro =
   "Hos The DogFather tilbyr jeg hundetrening for hunder i alle aldre – fra den yngste valpen til den godt voksne hunden. Treningen tilpasses hundens behov, rase og treningsnivå.";
@@ -308,6 +317,7 @@ export const servicesData = {
       description:
         "Privat hundetrening i ulike miljøer. Ute i miljøer i nærheten av treningslokalet, innendørs treningslokale på 150 kvm, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
       descriptionExtra: trainingIntro,
+      showPhilosophy: true,
       image: "/gallery/12.jpg",
       price: "800 kr",
       priceNote: "60 minutter, inkludert kjøring inntil 30 minutter t/r",
@@ -696,7 +706,6 @@ export const valpekursData = {
   title: "Valpekurs",
   eyebrow: "Kurs",
   subtitle: "For valper fra 10 uker til 6 måneder",
-  tagline: "Trygghet – Struktur – Relasjon",
   badge: "Maks 6 deltakere – alle skal bli sett",
   intro: [
     "Hos The DogFather trener vi i små grupper. Det gir god tid til individuell veiledning og oppfølging, slik at både du og valpen får best mulig utbytte av kurset.",
@@ -767,7 +776,6 @@ export const grunnkursData = {
   title: "Grunnkurs – unghund/voksen",
   eyebrow: "Kurs",
   subtitle: "For hunder fra 4–5 måneder med valpekurs, eller fra 6 måneder uten",
-  tagline: "Trygghet – Struktur – Relasjon",
   badge: "Maks 6 deltakere – alle skal bli sett",
   intro: [
     "Hos The DogFather trener vi i små grupper. Det gir god tid til individuell veiledning og oppfølging, slik at både du og hunden din får best mulig utbytte av kurset.",
@@ -841,7 +849,6 @@ export const videregaendeKursData = {
   title: "Videregående kurs – unghund/voksen",
   eyebrow: "Kurs",
   subtitle: "For hunder som har gjennomført grunnkurs eller har tilsvarende ferdigheter",
-  tagline: "Trygghet – Struktur – Relasjon",
   badge: "Maks 6 deltakere – alle skal bli sett",
   intro: [
     "Hos The DogFather foregår treningen i små grupper. Det gir god tid til individuell veiledning og oppfølging, slik at både du og hunden din får best mulig utbytte av kurset.",
