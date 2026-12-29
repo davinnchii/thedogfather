@@ -21,7 +21,7 @@ interface PressArticlesProps {
 }
 
 export default function PressArticles({
-  title = "Artikler om The Dogfather",
+  title = "Artikler om The DogFather",
   articles,
   id = "press",
 }: PressArticlesProps) {

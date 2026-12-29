@@ -66,6 +66,6 @@ export function getVippsTestPhoneMsisdn(): string | undefined {
 
 export function getVippsPaymentDescription(): string {
   return (
-    process.env.VIPPS_PAYMENT_DESCRIPTION?.trim() || "Betaling – The Dogfather"
+    process.env.VIPPS_PAYMENT_DESCRIPTION?.trim() || "Betaling – The DogFather"
   );
 }

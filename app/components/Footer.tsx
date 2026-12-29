@@ -10,6 +10,8 @@ interface FooterProps {
   phone?: string;
   email?: string;
   address?: string;
+  openingHours?: string[];
+  visitNote?: string;
   googleMapsUrl?: string;
   id?: string;
 }
@@ -21,6 +23,8 @@ export default function Footer({
   phone,
   email,
   address,
+  openingHours = [],
+  visitNote,
   googleMapsUrl,
   id = "footer",
 }: FooterProps) {
@@ -30,14 +34,14 @@ export default function Footer({
       className="bg-footer text-footer-text py-8 px-4 relative"
     >
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* Three Column Layout */}
+        {/* Column Layout */}
         <div className="flex flex-col md:flex-row flex-wrap gap-6 md:gap-4 lg:gap-6 mb-6 items-center justify-center md:justify-around">
           {/* Column 1: Logo */}
           <div className="flex flex-col items-center md:items-start">
             <Logo
               width={300}
               height={200}
-              alt="The Dogfather Logo"
+              alt="The DogFather Logo"
               className="object-contain brightness-0 invert"
             />
           </div>
@@ -120,7 +124,22 @@ export default function Footer({
 
           </div>
 
-          {/* Column 3: Social Links with Slogan */}
+          {/* Column 3: Opening hours */}
+          {visitNote && (
+            <div className="flex flex-col items-center md:items-start max-w-xs text-center md:text-left">
+              <h3 className="text-lg font-semibold text-white mb-3 leading-tight">
+                {openingHours.length > 0 ? "Åpningstider og oppmøte" : "Oppmøte"}
+              </h3>
+              <div className="space-y-2 text-white/90 text-sm">
+                {openingHours.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+                <p>{visitNote}</p>
+              </div>
+            </div>
+          )}
+
+          {/* Column 4: Social Links with Slogan */}
           <div className="flex flex-col items-center md:items-start">
             <h3 className="text-lg font-semibold text-white mb-1">
               Følg meg

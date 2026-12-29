@@ -5,7 +5,7 @@ import type { VippsReturnView } from "@/app/lib/vipps/returnStatus";
 import { footerData } from "@/app/constants/data";
 
 export const metadata = {
-  title: "Tilbake fra Vipps | The Dogfather",
+  title: "Tilbake fra Vipps | The DogFather",
   description: "Status etter Vipps-betaling.",
 };
 

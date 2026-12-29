@@ -21,10 +21,10 @@ interface NavigationProps {
 }
 
 const NAV_LINKS: NavLink[] = [
-  { label: "Pris & tjenester", compactLabel: "Priser", href: "/#services" },
+  { label: "Priser & tjenester", compactLabel: "Priser", href: "/#services" },
   { label: "Valpekurs", href: "/valpekurs" },
   {
-    label: "Grunnkurs – Unghund",
+    label: "Grunnkurs – unghund/voksen",
     compactLabel: "Grunnkurs",
     href: "/grunnkurs",
     mobileLabel: "Grunnkurs",
@@ -180,7 +180,7 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
               >
                 <Image
                   src="/nav_logo.png"
-                  alt="The Dogfather"
+                  alt="The DogFather"
                   width={250}
                   height={100}
                   className="object-contain h-14 md:h-16 lg:h-20 xl:h-24 2xl:h-28 w-auto"
@@ -284,7 +284,7 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
             <div className="flex items-center">
               <Image
                 src="/nav_logo.png"
-                alt="The Dogfather"
+                alt="The DogFather"
                 width={120}
                 height={48}
                 className="object-contain h-10 w-auto"
@@ -339,7 +339,7 @@ export default function Navigation({ activeSection = "", withLogo = true }: Navi
                 >
                   <Image
                     src="/nav_logo.png"
-                    alt="The Dogfather"
+                    alt="The DogFather"
                     width={200}
                     height={100}
                     className="object-contain h-auto w-auto"
