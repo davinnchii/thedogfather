@@ -14,6 +14,10 @@ export const heroData = {
   ],
 };
 
+/** Vises på forsiden og under beskrivelsen av privat hundetrening */
+export const trainingIntro =
+  "Hos The DogFather tilbyr jeg hundetrening for hunder i alle aldre – fra den yngste valpen til den godt voksne hunden. Treningen tilpasses hundens behov, rase og treningsnivå.";
+
 // Gallery Section Data – items are loaded from public/gallery folder via GET /api/gallery
 export const galleryData = {
   items: [] as Array<{ id: string; image?: string; video?: string; title: string }>,
@@ -303,6 +307,7 @@ export const servicesData = {
       title: "Privat hundetrening",
       description:
         "Privat hundetrening i ulike miljøer. Ute i miljøer i nærheten av treningslokalet, innendørs treningslokale på 150 kvm, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
+      descriptionExtra: trainingIntro,
       image: "/gallery/12.jpg",
       price: "800 kr",
       priceNote: "60 minutter, inkludert kjøring inntil 30 minutter t/r",

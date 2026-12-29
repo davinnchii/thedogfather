@@ -8,6 +8,7 @@ interface Service {
   id: string;
   title: string;
   description: string;
+  descriptionExtra?: string;
   image: string;
   price?: string;
   priceNote?: string;
@@ -91,6 +92,11 @@ export default function ServiceDetailContent({
               <p className="text-white-90 leading-relaxed">
                 {service.description}
               </p>
+              {service.descriptionExtra && (
+                <p className="text-white-90 leading-relaxed mt-3">
+                  {service.descriptionExtra}
+                </p>
+              )}
             </div>
 
             {/* Prices and driving terms */}
