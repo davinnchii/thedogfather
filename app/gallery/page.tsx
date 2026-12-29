@@ -4,12 +4,12 @@ import GalleryClient from "./GalleryClient";
 export const metadata: Metadata = {
   title: "Galleri",
   description:
-    "Se bilder og video fra hverdagen hos The Dogfather i Skien – turer, lek, trening og rolige stunder med hundene.",
+    "Se bilder og video fra hverdagen hos The DogFather i Skien – turer, lek, trening og rolige stunder med hundene.",
   alternates: {
     canonical: "/gallery",
   },
   openGraph: {
-    title: "Galleri | The Dogfather",
+    title: "Galleri | The DogFather",
     description:
       "Bilder og video fra hverdagen med hundene – trygghet, struktur og god relasjon.",
     url: "/gallery",

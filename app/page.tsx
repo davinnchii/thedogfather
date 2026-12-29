@@ -3,15 +3,15 @@ import HomeClient from "./HomeClient";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "The Dogfather – Hundelufting, dagpass og trening i Skien",
+    absolute: "The DogFather – Hundelufting, dagpass og trening i Skien",
   },
   description:
-    "Hundelufting, dagpass, døgnpass og privat hundetrening i Skien. Trygghet, struktur og relasjon – hos The Dogfather.",
+    "Hundelufting, dagpass, døgnpass og privat hundetrening i Skien. Trygghet, struktur og relasjon – hos The DogFather.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "The Dogfather – Hundelufting, dagpass og trening i Skien",
+    title: "The DogFather – Hundelufting, dagpass og trening i Skien",
     description:
       "Hundelufting, dagpass, døgnpass og privat hundetrening i Skien. Trygghet, struktur og relasjon.",
     url: "/",

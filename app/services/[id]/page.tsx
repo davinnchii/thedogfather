@@ -56,7 +56,7 @@ export async function generateMetadata({
       canonical: `/services/${service.id}`,
     },
     openGraph: {
-      title: `${service.title} | The Dogfather`,
+      title: `${service.title} | The DogFather`,
       description,
       url: `/services/${service.id}`,
       images: service.image

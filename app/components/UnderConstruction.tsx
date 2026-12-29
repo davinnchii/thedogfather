@@ -31,7 +31,7 @@ export default function UnderConstruction() {
 
       {/* Hero Image Section */}
       <section className="relative w-full aspect-4/3 md:aspect-video flex items-center justify-center">
-        <HeroImage src="/hero.jpg" alt="Will Smith - The Dogfather" />
+        <HeroImage src="/hero.jpg" alt="Will Smith - The DogFather" />
 
         {/* Content Overlay */}
         <div className="relative z-10 flex flex-col items-center text-center px-4">
@@ -68,7 +68,7 @@ export default function UnderConstruction() {
       <section className="py-16 px-4 bg-surface-secondary">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-12 text-on-surface">
-            Artikler om The Dogfather
+            Artikler om The DogFather
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {newsData.articles.map((article) => (

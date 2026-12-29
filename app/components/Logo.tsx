@@ -16,7 +16,7 @@ export default function Logo({
   href = "/#hero",
   width = 120,
   height = 72,
-  alt = "The Dogfather-logo",
+  alt = "The DogFather-logo",
   className = "object-contain",
   linkClassName = "flex items-center transition-opacity hover:opacity-80",
 }: LogoProps) {

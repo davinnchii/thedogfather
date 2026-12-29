@@ -4,12 +4,12 @@ import BookingClient from "./BookingClient";
 export const metadata: Metadata = {
   title: "Bestill time",
   description:
-    "Bestill time hos The Dogfather i Skien – book hundelufting, dagpass, døgnpass eller trening direkte i kalenderen.",
+    "Bestill time hos The DogFather i Skien – book hundelufting, dagpass, døgnpass eller trening direkte i kalenderen.",
   alternates: {
     canonical: "/booking",
   },
   openGraph: {
-    title: "Bestill time | The Dogfather",
+    title: "Bestill time | The DogFather",
     description:
       "Book hundelufting, dagpass, døgnpass eller trening direkte i kalenderen.",
     url: "/booking",

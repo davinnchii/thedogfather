@@ -12,6 +12,7 @@ import Footer from "./components/Footer";
 import UnderConstruction from "./components/UnderConstruction";
 import ContactForm from "./components/ContactForm";
 import About from "./components/About";
+import DogCafe from "./components/DogCafe";
 import SponsorsStrip from "./components/SponsorsStrip";
 import { TrackedSection } from "./components/ui";
 import { isUnderConstruction } from "./utils/env";
@@ -24,6 +25,7 @@ import {
   newsData,
   testimonialsData,
   footerData,
+  dogCafeData,
 } from "./constants/data";
 
 export default function HomeClient() {
@@ -95,6 +97,8 @@ export default function HomeClient() {
       >
         <About {...aboutData} />
       </TrackedSection>
+
+      <DogCafe {...dogCafeData} />
 
       <TrackedSection
         sectionId="testimonials"

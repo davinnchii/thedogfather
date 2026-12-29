@@ -8,7 +8,7 @@ import { valpekursData, footerData } from "../constants/data";
 export const metadata: Metadata = {
   title: "Valpekurs",
   description:
-    "Valpekurs for valper fra 10 uker til 6 måneder hos The Dogfather – trygghet, struktur og relasjon med positiv og belønningsbasert trening.",
+    "Valpekurs for valper fra 10 uker til 6 måneder hos The DogFather – trygghet, struktur og relasjon med positiv og belønningsbasert trening.",
   alternates: { canonical: "/valpekurs" },
 };
 

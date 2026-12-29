@@ -1,7 +1,7 @@
 // Hero Section Data
 export const heroData = {
   title: "Will Smith",
-  description: "The Dogfather",
+  description: "The DogFather",
   ctaText: "Send forespørsel",
   backgroundImage: "/hero.jpg",
   backgroundImageMobile: "/hero_mobile.jpg",
@@ -64,7 +64,7 @@ export const servicesData = {
         ],
       },
       targetAudience:
-        "Ideal for eiere som jobber og trenger at hunden får luft og bevegelse i løpet av dagen. Perfekt for hunder som trenger regelmessig mosjon og som kan være alene hjemme.",
+        "Ideelt for eiere som jobber og trenger at hunden får luft og bevegelse i løpet av dagen. Perfekt for hunder som trenger regelmessig mosjon og som kan være alene hjemme.",
       benefits: [
         "Hunden får nødvendig bevegelse og luft i løpet av dagen",
         "Fleksibel løsning - jeg låser meg inn etter avtale",
@@ -129,6 +129,9 @@ export const servicesData = {
               "Utover 4 timer: 100 kr per påbegynte time",
               "Fra og med 7. time gjelder døgnpasspris",
             ],
+          },
+          {
+            text: "Jeg tar kun imot én hund om gangen til pass, med unntak av to hunder fra samme husstand etter avtale.",
           },
           {
             heading: "Kjøretillegg ved henting eller levering:",
@@ -201,7 +204,7 @@ export const servicesData = {
       id: "dognpass",
       title: "Døgnpass – hjemmebasert",
       description:
-        "Hunden bor i mitt hjem og får full omsorg døgnet rundt. Må kunne omgåes min 2 år gamle Border Collie Krutt. Nordic Nature-fôr inkludert.",
+        "Hunden bor i mitt hjem og får full omsorg døgnet rundt. Må kunne omgås min 2 år gamle Border Collie Krutt. Nordic Nature-fôr inkludert.",
       image: "/dognpass.jpg",
       price: "750 kr",
       priceNote: "Inntil 24 timer",
@@ -216,6 +219,9 @@ export const servicesData = {
               "Fra og med 7. ekstra time beregnes et nytt døgn",
             ],
             text: "Tiden beregnes fra leveringstidspunktet.",
+          },
+          {
+            text: "Jeg tar kun imot én hund om gangen til pass, med unntak av to hunder fra samme husstand etter avtale.",
           },
           {
             heading: "Kjøretillegg ved henting eller levering:",
@@ -238,7 +244,7 @@ export const servicesData = {
         ],
       },
       targetAudience:
-        "Perfekt for eiere som skal bort i lengre perioder og ønsker at hunden skal bo i et hjemmemiljø. Hunden må kunne omgåes andre hunder, spesielt min 2 år gamle Border Collie Krutt.",
+        "Perfekt for eiere som skal bort i lengre perioder og ønsker at hunden skal bo i et hjemmemiljø. Hunden må kunne omgås andre hunder, spesielt min 2 år gamle Border Collie Krutt.",
       benefits: [
         "Hunden bor i hjemmemiljø i stedet for kennel",
         "Full omsorg døgnet rundt",
@@ -256,12 +262,12 @@ export const servicesData = {
         {
           question: "Kan flere hunder bo hos deg samtidig?",
           answer:
-            "Kun én hund om gangen om de ikke kommer fra samme husstand. Hunder fra samme husstand kan bo sammen.",
+            "Jeg tar kun imot én hund om gangen til pass, med unntak av to hunder fra samme husstand etter avtale.",
         },
         {
-          question: "Hva betyr det at hunden må kunne omgåes Krutt?",
+          question: "Hva betyr det at hunden må kunne omgås Krutt?",
           answer:
-            "Hunden må kunne omgåes min 2 år gamle Border Collie Krutt, da hun også bor i hjemmet mitt. Dette sikrer trygg og positiv sosialisering.",
+            "Hunden må kunne omgås min 2 år gamle Border Collie Krutt, da hun også bor i hjemmet mitt. Dette sikrer trygg og positiv sosialisering.",
         },
         {
           question: "Hva inkluderer prisen?",
@@ -283,12 +289,12 @@ export const servicesData = {
         {
           title: "Fôr er inkludert i prisen",
           description:
-            "Nordic Nature hundefor er laget i Norge med norske råvarer.Du trenger ikke bekymre deg for mat.",
+            "Nordic Nature hundefôr er laget i Norge med norske råvarer. Du trenger ikke bekymre deg for mat.",
         },
         {
           title: "Sosialisering",
           description:
-            "Hunden får mulighet til å omgåes min Border Collie Krutt i et trygt miljø.",
+            "Hunden får mulighet til å omgås min Border Collie Krutt i et trygt miljø.",
         },
       ],
     },
@@ -296,7 +302,7 @@ export const servicesData = {
       id: "hundetrening",
       title: "Privat hundetrening",
       description:
-        "Privat hundetrening i ulike miljøer. Ute i miljøer i nærheten av treningslokale, innendørs treningslokale på 150 kvm, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
+        "Privat hundetrening i ulike miljøer. Ute i miljøer i nærheten av treningslokalet, innendørs treningslokale på 150 kvm, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
       image: "/gallery/12.jpg",
       price: "800 kr",
       priceNote: "60 minutter, inkludert kjøring inntil 30 minutter t/r",
@@ -310,6 +316,9 @@ export const servicesData = {
               "Inkludert kjøring over 30 og inntil 60 minutter t/r: 900 kr",
               "Over 60 minutter t/r: etter avtale",
             ],
+            text: "Kjøretiden kommer i tillegg til de 60 minuttene, men er inkludert i prisen innenfor de oppgitte kjøregrensene.",
+          },
+          {
             text: "Alle transportpriser inkluderer bilkostnader, kjøretid og bompenger.",
           },
           {
@@ -335,7 +344,7 @@ export const servicesData = {
         {
           question: "Hvor kan treningen foregå?",
           answer:
-            "Treningen kan foregå ute i miljøer i nærheten av treningslokale, innendørs i 150 kvm treningslokale, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
+            "Treningen kan foregå ute i miljøer i nærheten av treningslokalet, innendørs i 150 kvm treningslokale, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
         },
         {
           question: "Kan jeg få trening hjemme hos meg?",
@@ -355,9 +364,9 @@ export const servicesData = {
             "150 kvm treningslokale for trening innendørs uavhengig av vær.",
         },
         {
-          title: "Utendørs områder",
+          title: "Utendørsområder",
           description:
-            "70 kvm inngjerdet bakgård sentrumsnært i Skien, eller ute i miljøer i nærheten av treningslokale.",
+            "70 kvm inngjerdet bakgård sentrumsnært i Skien, eller ute i miljøer i nærheten av treningslokalet.",
         },
         {
           title: "Hjemmetrening",
@@ -397,7 +406,7 @@ export const servicesData = {
 
 // About / Om meg Section Data (replaces certifications)
 export const aboutData = {
-  title: "Om The Dogfather",
+  title: "Om The DogFather",
   logo: "/ohs_logo.png",
   sections: [
     {
@@ -440,7 +449,7 @@ export const aboutData = {
       heading: "Sikkerhet i alle ledd",
       paragraphs: [
         "Sikkerhet har høy prioritet hos meg.",
-        "All transport skjer i svenske kræsjtestede MIMsafe Variocage-bur eller med kræsjtestet MIMsafe bilsele.",
+        "All transport skjer i svenske krasjtestede MIMsafe Variocage-bur eller med krasjtestet MIMsafe bilsele.",
         "For å sikre et trygt miljø må alle hunder være vaksinert og forsikret for at jeg skal kunne ta dem imot.",
       ],
     },
@@ -459,7 +468,7 @@ export const newsData = {
     {
       id: "1",
       publication: "Telemarksavisa",
-      date: "September 26, 2023",
+      date: "26. september 2023",
       headline: "Will er byens «Dogfather»: – Jeg har dogmobil også",
       excerpt:
         "Will Smith (59) fikk så mange henvendelser om å hjelpe andre som hadde hund at han til slutt bestemte seg for å utdanne seg som hundetrener og hundeinstruktør. Mens utdannelsen pågår, opererer han som hundelufter under navnet «The DogFather».",
@@ -471,7 +480,7 @@ export const newsData = {
     {
       id: "2",
       publication: "Telemarksavisa",
-      date: "July 17, 2024",
+      date: "17. juli 2024",
       headline:
         "Will Smith er hundetrener og helt i hundre: – De er god terapi for meg",
       excerpt:
@@ -653,6 +662,20 @@ export const whyCourseData = {
   closing: "Det er grunnlaget for alt jeg gjør hos The DogFather.",
 };
 
+// Praktisk informasjon som er lik på alle kurssidene
+const sharedCourseInfo = [
+  {
+    label: "Før praksiskveldene",
+    value: "Møt opp 15 minutter før praksiskveldene og gå en rolig luftetur med hunden.",
+  },
+  {
+    label: "Regler på kurset",
+    value:
+      "Flexibånd er ikke tillatt.\nHundene skal ikke hilse på hverandre under kurset.\nTisper i løpetid kan ikke delta.",
+  },
+  { label: "Kursbevis", value: "Kursbevis etter gjennomført kurs." },
+];
+
 // Valpekurs Page Data
 export const valpekursData = {
   title: "Valpekurs",
@@ -693,13 +716,14 @@ export const valpekursData = {
         "Rabattkort med fordeler hos The DogFather sine samarbeidspartnere",
       ],
       paragraphs: [
-        "Etter hver kurskveld får du skriftlige hjemmeøvelser som gjør det enkelt å fortsette treningen hjemme frem til neste kurskveld.",
+        "Før deltakerne går hjem fra praksiskveldene, får de skriftlige hjemmeøvelser på papir, som jeg gjennomgår sammen med dem.",
         "Hele familien er hjertelig velkommen til å delta. Barn fra ca. 12 år og oppover kan gjerne være med og delta aktivt i treningen.",
       ],
     },
   ],
   partners: heroData.sponsors,
   practicalInfo: [
+    { label: "Kursstart", value: "1. februar 2027" },
     { label: "Tidspunkt", value: "Mandager og onsdager kl. 18.00–19.00" },
     { label: "Oppbygging", value: "2 kvelder i uka – i 3 uker.\n1 teorikveld og 5 praksiskvelder." },
     {
@@ -712,6 +736,7 @@ export const valpekursData = {
       value:
         "60 minutter. Gjennomføres utendørs i Moflata skoles skolegård ved Skien fritidspark. Parkering: Skien Fritidspark.",
     },
+    ...sharedCourseInfo,
   ],
   price: "2 450 kr",
   signup: {
@@ -724,7 +749,7 @@ export const valpekursData = {
 
 // Grunnkurs Page Data
 export const grunnkursData = {
-  title: "Grunnkurs – unghund",
+  title: "Grunnkurs – unghund/voksen",
   eyebrow: "Kurs",
   subtitle: "For hunder fra 4–5 måneder med valpekurs, eller fra 6 måneder uten",
   tagline: "Trygghet – Struktur – Relasjon",
@@ -763,13 +788,14 @@ export const grunnkursData = {
         "Rabattkort med fordeler hos The DogFather sine samarbeidspartnere",
       ],
       paragraphs: [
-        "Etter hver kurskveld får du skriftlige hjemmeøvelser som gjør det enkelt å fortsette treningen hjemme frem til neste kurskveld.",
+        "Før deltakerne går hjem fra praksiskveldene, får de skriftlige hjemmeøvelser på papir, som jeg gjennomgår sammen med dem.",
         "Hele familien er hjertelig velkommen til å delta. Barn fra ca. 12 år og oppover kan gjerne være med og delta aktivt i treningen.",
       ],
     },
   ],
   partners: heroData.sponsors,
   practicalInfo: [
+    { label: "Kursstart", value: "2. februar 2027" },
     { label: "Tidspunkt", value: "Tirsdager og torsdager kl. 18.00–19.00" },
     { label: "Oppbygging", value: "2 kvelder i uka – i 3 uker.\n1 teorikveld og 5 praksiskvelder." },
     {
@@ -782,6 +808,7 @@ export const grunnkursData = {
       value:
         "60 minutter. Gjennomføres utendørs i Moflata skoles skolegård ved Skien fritidspark. Parkering: Skien Fritidspark.",
     },
+    ...sharedCourseInfo,
   ],
   price: "2 450 kr",
   priceDiscount:
@@ -840,16 +867,16 @@ export const videregaendeKursData = {
         "Rabattkort med fordeler hos The DogFathers samarbeidspartnere",
       ],
       paragraphs: [
-        "Etter hver kurskveld får du skriftlige hjemmeøvelser som gjør det enkelt å fortsette treningen hjemme frem til neste kurskveld.",
+        "Før deltakerne går hjem fra praksiskveldene, får de skriftlige hjemmeøvelser på papir, som jeg gjennomgår sammen med dem.",
         "Hele familien er hjertelig velkommen til å delta. Barn fra 12 år og oppover kan gjerne være med og delta aktivt i treningen.",
       ],
     },
   ],
   partners: heroData.sponsors,
   practicalInfo: [
-    { label: "Kursstart", value: "26. april 2027" },
-    { label: "Periode", value: "26. april–12. mai 2027" },
-    { label: "Tidspunkt", value: "Mandager og onsdager kl. 18.00–19.00" },
+    { label: "Kursstart", value: "13. april 2027" },
+    { label: "Periode", value: "13.–29. april 2027" },
+    { label: "Tidspunkt", value: "Tirsdager og torsdager kl. 18.00–19.00" },
     { label: "Oppbygging", value: "2 kvelder i uka – i 3 uker.\n1 teorikveld og 5 praksiskvelder." },
     {
       label: "Teorikveld",
@@ -867,6 +894,7 @@ export const videregaendeKursData = {
       value:
         "Gjennomført grunnkurs hos The DogFather eller en annen hundeskole, eventuelt tilsvarende ferdigheter.",
     },
+    ...sharedCourseInfo,
   ],
   price: "2 450 kr",
   priceDiscount:
@@ -879,6 +907,15 @@ export const videregaendeKursData = {
   },
 };
 
+// Tur og hundekafé Section Data
+export const dogCafeData = {
+  title: "Tur og hundekafé",
+  text: "Oppstart etter juleferien: søndag 10. januar 2027 kl. 12.00.",
+  info: "Informasjon om kommende turer finner du i Facebook-gruppen.",
+  linkText: "Gå til Facebook-gruppen",
+  href: "https://www.facebook.com/groups/4018715945096958/",
+};
+
 // Footer Section Data
 export const footerData = {
   facebook: "https://www.facebook.com/profile.php?id=61550517126976&mibextid=wwXIfr&rdid=hISnmbXmP0gKj17C",
@@ -887,6 +924,10 @@ export const footerData = {
   phone: "97 41 54 14",
   email: "will@thedogfather.no",
   address: "Nedre Hjellegate 18, 3724 Skien",
+  /** Åpningstider, én linje per element. Vises i bunnteksten når listen ikke er tom. */
+  openingHours: [] as string[],
+  visitNote:
+    "Alle besøk, konsultasjoner, levering og henting av hund skjer etter forhåndsavtale.",
   /** Google Maps / business search URL for directions and reviews. Points to Google search for The DogFather Skien. */
   googleMapsUrl: "https://www.google.com/search?q=The+DogFather+Skien",
 };

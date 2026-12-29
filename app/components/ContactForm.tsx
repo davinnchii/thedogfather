@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Input, Textarea } from "./Input";
+import { footerData } from "../constants/data";
 
 interface FormData {
   // Contact Information
@@ -74,7 +75,7 @@ function formatServiceTypes(ids: string[]): string {
 export default function ContactForm({
   id = "contact",
   title = "Forespørsel",
-  subtitle = "Fortell litt om hunden din, så tar jeg kontakt innen 24 timer. Informasjonen du gir hjelper meg å planlegge en trygg og god opplevelse – enten det gjelder hundelufting, dagpass, døgnpass eller privat hundetrening.",
+  subtitle = "Fortell litt om hunden din, så tar jeg kontakt innen 24 timer. Informasjonen du gir, hjelper meg med å planlegge en trygg og god opplevelse – enten det gjelder hundelufting, dagpass, døgnpass, privat hundetrening eller hundekurs.",
   preselectedServices = [],
 }: ContactFormProps) {
   const [currentStep, setCurrentStep] = useState(1);
@@ -1104,6 +1105,25 @@ export default function ContactForm({
           )}
         </form>
         )}
+
+        <div className="mt-8 max-w-2xl mx-auto space-y-2 text-center text-sm md:text-base text-on-surface-secondary leading-relaxed">
+          <p>
+            Dersom det ikke er tilstrekkelig plass i forespørselsskjemaet, kan du
+            sende supplerende informasjon til{" "}
+            <a
+              href={`mailto:${footerData.email}`}
+              className="font-semibold underline hover:text-primary"
+            >
+              {footerData.email}
+            </a>{" "}
+            etter at skjemaet er sendt inn.
+          </p>
+          <p>
+            Oppgi ditt navn og hundens navn, slik at jeg kan knytte informasjonen
+            til forespørselen din.
+          </p>
+          <p>Alle nye forespørsler skal fortsatt sendes via skjemaet på nettsiden.</p>
+        </div>
       </div>
     </section>
   );

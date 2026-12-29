@@ -36,11 +36,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "The Dogfather – Hundelufting, dagpass og trening i Skien",
-    template: "%s | The Dogfather",
+    default: "The DogFather – Hundelufting, dagpass og trening i Skien",
+    template: "%s | The DogFather",
   },
   description:
-    "Hundelufting, dagpass, døgnpass og privat hundetrening i Skien. Trygghet, struktur og relasjon – hos The Dogfather.",
+    "Hundelufting, dagpass, døgnpass og privat hundetrening i Skien. Trygghet, struktur og relasjon – hos The DogFather.",
   icons: {
     icon: "/logo.svg",
     apple: "/logo.svg",
@@ -54,8 +54,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "nb_NO",
     url: siteUrl,
-    siteName: "The Dogfather",
-    title: "The Dogfather – Hundelufting, dagpass og trening i Skien",
+    siteName: "The DogFather",
+    title: "The DogFather – Hundelufting, dagpass og trening i Skien",
     description:
       "Hundelufting, dagpass, døgnpass og privat hundetrening i Skien. Trygghet, struktur og relasjon.",
     images: [
@@ -63,13 +63,13 @@ export const metadata: Metadata = {
         url: "/hero.jpg",
         width: 1200,
         height: 630,
-        alt: "The Dogfather – hundepass og trening i Skien",
+        alt: "The DogFather – hundepass og trening i Skien",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Dogfather – Hundelufting, dagpass og trening i Skien",
+    title: "The DogFather – Hundelufting, dagpass og trening i Skien",
     description:
       "Hundelufting, dagpass, døgnpass og privat hundetrening i Skien.",
     images: ["/hero.jpg"],
