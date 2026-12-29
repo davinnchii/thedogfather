@@ -244,10 +244,38 @@ export default function VilkarPage() {
                 10. Angrerett
               </h2>
               <p className="mb-3">
-                For tjenester som gjelder pass av hund, bortfaller angreretten når tjenesten er påbegynt.
+                Ved avtaler inngått ved fjernsalg eller utenom faste forretningslokaler gjelder angrerettloven.
+              </p>
+              <p className="mb-3">
+                Når kunden har angrerett, er angrefristen 14 dager fra avtaleinngåelsen, forutsatt at kunden har mottatt de lovpålagte opplysningene.
+              </p>
+              <p className="mb-3">
+                Dersom kunden uttrykkelig ber om at tjenesten starter før angrefristen utløper, kan The DogFather kreve forholdsmessig betaling for den delen av tjenesten som er gjennomført, dersom lovens vilkår er oppfylt.
+              </p>
+              <p className="mb-3">
+                Angreretten bortfaller når tjenesten er fullt gjennomført, dersom kunden på forhånd uttrykkelig har samtykket til oppstart og erkjent at angreretten da bortfaller.
+              </p>
+              <p className="mb-3">
+                For hundekurs som regnes som fritidsaktiviteter, med fastsatt dato eller kursperiode, gjelder unntaket fra angreretten i angrerettloven § 22 bokstav m.
+              </p>
+              <p className="mb-3">
+                Kunden kan benytte angreskjemaet eller gi tydelig beskjed om bruk av angreretten, for eksempel på e-post til{" "}
+                <a href="mailto:will@thedogfather.no" className="underline hover:text-primary">
+                  will@thedogfather.no
+                </a>
+                .
+              </p>
+              <p className="mb-3">
+                Øvrige avbestillinger og endringer følger vilkårene i punkt 8. Disse begrenser ikke kundens lovbestemte rettigheter.
               </p>
               <p>
-                Ved bestilling samtykker kunden til at tjenesten kan starte før angrefristen utløper.
+                <a
+                  href="/angreskjema.pdf"
+                  download="The_DogFather_Angreskjema.pdf"
+                  className="font-semibold underline hover:text-primary"
+                >
+                  Last ned angreskjema (PDF)
+                </a>
               </p>
             </section>
 
