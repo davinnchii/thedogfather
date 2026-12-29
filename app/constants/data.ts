@@ -324,6 +324,16 @@ export const servicesData = {
             text: "Kjøretiden kommer i tillegg til de 60 minuttene, men er inkludert i prisen innenfor de oppgitte kjøregrensene.",
           },
           {
+            heading: "Dette inngår i prisen på 800 kr:",
+            items: [
+              "60 minutter individuell hundetrening.",
+              "Kartlegging av hundens utfordringer og behov.",
+              "Egen mappe med skriftlig oppsummering av kartleggingen.",
+              "Individuelt tilpassede treningsplaner.",
+              "Inntil 30 minutter kjøring tur/retur.",
+            ],
+          },
+          {
             text: "Alle transportpriser inkluderer bilkostnader, kjøretid og bompenger.",
           },
           {
