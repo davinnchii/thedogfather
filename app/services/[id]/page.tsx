@@ -19,6 +19,7 @@ interface Service {
   descriptionExtra?: string;
   showPhilosophy?: boolean;
   image: string;
+  imagePosition?: string;
   price?: string;
   priceNote?: string;
   pricing?: ServicePricingData;

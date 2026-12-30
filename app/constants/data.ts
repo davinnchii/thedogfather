@@ -318,7 +318,9 @@ export const servicesData = {
         "Privat hundetrening i ulike miljøer. Ute i miljøer i nærheten av treningslokalet, innendørs treningslokale på 150 kvm, eller ute i 70 kvm inngjerdet bakgård sentrumsnært i Skien.",
       descriptionExtra: trainingIntro,
       showPhilosophy: true,
-      image: "/gallery/12.jpg",
+      image: "/gallery/treningslokale.jpg",
+      // Holder banneret på høyre vegg synlig når bildet beskjæres
+      imagePosition: "75% center",
       price: "800 kr",
       priceNote: "60 minutter, inkludert kjøring inntil 30 minutter t/r",
       // Priser, betingelser og tillegg gjeldende fra 1. januar 2027

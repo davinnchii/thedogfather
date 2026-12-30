@@ -12,6 +12,7 @@ interface Service {
   descriptionExtra?: string;
   showPhilosophy?: boolean;
   image: string;
+  imagePosition?: string;
   price?: string;
   priceNote?: string;
   pricing?: ServicePricingData;
@@ -62,6 +63,7 @@ export default function ServiceDetailContent({
               fill
               loading="lazy"
               className="object-cover"
+              style={{ objectPosition: service.imagePosition }}
             />
           </div>
 
