@@ -197,7 +197,7 @@ export default function Gallery({
     // Explicit order for forsiden: 5 bilder + 1 video
     const curatedOrder = [
       "/gallery/15.jpg",
-      "/gallery/12.jpg",
+      "/gallery/treningslokale.jpg",
       "/gallery/16.jpg",
       "/gallery/14.jpg",
       "/gallery/Snapchat-227583058.mp4",
